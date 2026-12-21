@@ -1,0 +1,1451 @@
+=== DecompiledScripts chunk 9 ===
+=== contains 1 script(s) ===
+=== scripts: game.ReplicatedStorage.SyobonAction.Renderer ===
+=== total bytes in this chunk: 30120 ===
+
+
+=== BEGIN game.ReplicatedStorage.SyobonAction.Renderer ===
+-- game.ReplicatedStorage.SyobonAction.Renderer
+-- class: ModuleScript
+-- method: local
+-- decompiled: 2026-12-21 23:46:09 UTC
+-- ------------------------------------------------------------
+-- Rosemary: Decompiled in 0.1s
+
+local AssetService = game:GetService("AssetService")
+local EncodingService = game:GetService("EncodingService")
+local Sprites = require(script.Parent.Sprites)
+local Glyphs = require(script.Parent.Glyphs)
+local SkinList = require(script.Parent.SkinList)
+
+local function rgba(p, p2, p3) -- 5 equivalent calls inferred from this helper
+	return 4278190080 + p % 256 + p2 % 256 * 256 + p3 % 256 * 65536
+end
+
+local function makeSprite(data, p, p2, p3, p4, p5, p6, p7)
+	local buf = buffer.create(p3 * p4 * 4)
+	local rows = table.create(p4)
+
+	for i = 0, p4 - 1 do
+		local v = {}
+		rows[i] = v
+		local v2 = nil
+
+		for j = 0, p3 do
+			local v3 = 0
+
+			if j < p3 then
+				local v4
+
+				if p5 then
+					v4 = p3 - j - 1
+				else
+					v4 = j
+				end
+
+				local v5 = p + v4
+				local v6
+
+				if p6 then
+					v6 = p4 - i - 1
+				else
+					v6 = i
+				end
+
+				local v7 = p2 + v6
+
+				if v5 >= 0 and v5 < data.w and v7 >= 0 and v7 < data.h then
+					v3 = buffer.readu32(data.pixels, 4 * (v7 * data.w + v5))
+				else
+					v3 = p7 and 4278190080 or v3
+				end
+			end
+
+			local v4
+
+			if v3 >= 16777216 then
+				v4 = not p7 or v3 ~= 4294967193
+			else
+				v4 = false
+			end
+
+			if v4 then
+				buffer.writeu32(buf, 4 * (i * p3 + j), v3)
+				v2 = v2 or j
+			elseif v2 ~= nil then
+				table.insert(v, v2)
+				table.insert(v, j)
+				v2 = nil
+			end
+		end
+	end
+
+	return { w = p3, h = p4, pixels = buf, rows = rows }
+end
+
+local function decode(p)
+	local v = assert(Sprites[p], "Missing sprite sheet " .. p)
+	local base64Decode = EncodingService:Base64Decode(buffer.fromstring(table.concat(v, "", 3)))
+	local v2 = v[1]
+	local v3 = v[2]
+	local buf = buffer.create(v2 * v3 * 4)
+	local total = 0
+
+	for i = 0, buffer.len(base64Decode) - 1, 5 do
+		local v4 = buffer.readu8(base64Decode, i)
+		local v5 = buffer.readu32(base64Decode, i + 1)
+
+		for _ = 1, v4 do
+			buffer.writeu32(buf, total, v5)
+			total += 4
+		end
+	end
+
+	assert(total == buffer.len(buf), "Invalid sprite sheet length")
+	local v4 = { w = v2, h = v3, pixels = buf }
+	local sprite = makeSprite(v4, 0, 0, v2, v3, false, false, false)
+	sprite.region = { v4, 0, 0, false }
+	return sprite
+end
+
+return function(state, p, size)
+	local viewRight = size or 480
+	local vector2 = Vector2.new(viewRight, 420)
+
+	state.viewRight = viewRight
+
+	local v = assert(AssetService:CreateEditableImage({ Size = vector2 }), "Could not create the 2D framebuffer")
+	p.ImageContent = Content.fromObject(v)
+	local buf = buffer.create(viewRight * 420 * 4)
+	local buf2 = buffer.create(viewRight * 4)
+	local v2 = nil
+	local color2 = 4278190080
+
+	local object = setmetatable({}, { __mode = "k" })
+
+	local function rowFill(i, p2, p3)
+		if p3 <= p2 then
+			return
+		end
+
+		if color2 ~= v2 then
+			for j = 0, viewRight - 1 do
+				buffer.writeu32(buf2, j * 4, color2)
+			end
+
+			v2 = color2
+		end
+
+		buffer.copy(buf, (i * viewRight + p2) * 4, buf2, 0, (p3 - p2) * 4)
+	end
+
+	local function blit(data, p2, p3)
+		if viewRight <= p2 or p3 >= 420 or p2 + data.w <= 0 or p3 + data.h <= 0 then
+			return
+		end
+
+		local v3 = math.max(-p2, 0)
+		local v4 = math.min(data.w, viewRight - p2)
+
+		for i = math.max(-p3, 0), math.min(data.h, 420 - p3) - 1 do
+			local row = data.rows[i]
+			local v5 = ((p3 + i) * viewRight + p2) * 4
+			local v6 = i * data.w * 4
+
+			for j = 1, #row, 2 do
+				local v7 = math.max(row[j], v3)
+				local v8 = math.min(row[j + 1], v4)
+
+				if v7 < v8 then
+					buffer.copy(buf, v5 + v7 * 4, data.pixels, v6 + v7 * 4, (v8 - v7) * 4)
+				end
+			end
+		end
+	end
+
+	local function blendBlit(data, p2, p3, value)
+		if viewRight <= p2 or p3 >= 420 or p2 + data.w <= 0 or p3 + data.h <= 0 then
+			return
+		end
+
+		local v3 = math.clamp(value, 0, 1)
+		local v4 = math.max(-p2, 0)
+		local v5 = math.min(data.w, viewRight - p2)
+
+		for i = math.max(-p3, 0), math.min(data.h, 420 - p3) - 1 do
+			local row = data.rows[i]
+			local v6 = ((p3 + i) * viewRight + p2) * 4
+			local v7 = i * data.w * 4
+
+			for j = 1, #row, 2 do
+				for k = math.max(row[j], v4), math.min(row[j + 1], v5) - 1 do
+					local v8 = v6 + k * 4
+					local v9 = v7 + k * 4
+
+					for i2 = 0, 2 do
+						local v10 = buffer.readu8(buf, v8 + i2)
+						buffer.writeu8(
+							buf,
+							v8 + i2,
+							(math.floor(v10 + (buffer.readu8(data.pixels, v9 + i2) - v10) * v3 + 0.5))
+						)
+					end
+				end
+			end
+		end
+	end
+
+	local function variant(p2, p3, p4, p5, p6, p7, p8, p9)
+		local v3 = object[p2]
+
+		if not v3 then
+			v3 = {}
+			object[p2] = v3
+		end
+
+		local v4 = string.format("%d:%d:%d:%d:%s:%s:%s", p3, p4, p5, p6, tostring(p7), tostring(p8), (tostring(p9)))
+
+		if v3[v4] then
+			return v3[v4]
+		end
+
+		local region = p2.region
+		local v5 = region[4] or p9 or p7 or p8
+		v3[v4] = makeSprite(region[1], region[2] + p3, region[3] + p4, p5, p6, p7, p8, v5)
+		v3[v4].region = {
+			region[1],
+			region[2] + p3,
+			region[3] + p4,
+			v5
+		}
+
+		return v3[v4]
+	end
+
+	state.LoadGraph = decode
+
+	function state.MakeGraph(p2, p3, pixels)
+		local v3 = { w = p2, h = p3, pixels = pixels }
+		local sprite = makeSprite(v3, 0, 0, p2, p3, false, false, false)
+		sprite.region = { v3, 0, 0, false }
+		return sprite
+	end
+
+	function state.DerivationGraph(p2, p3, p4, p5, p6)
+		return variant(p6, p2, p3, p4, p5, false, false, true)
+	end
+
+	function state.drawimage(p2, p3, p4, p5, p6, p7, p8)
+		if not p2 or p2 == 0 then
+			return
+		end
+
+		local v3 = state.mirror == 1
+
+		if p5 == nil then
+			if v3 then
+				p2 = variant(p2, 0, 0, p2.w, p2.h, true, false, false)
+			end
+		else
+			p2 = variant(p2, p5, p6, p7, p8, v3, false, true)
+		end
+
+		blit(p2, p3, p4)
+	end
+
+	local v3 = {}
+	local v4 = 16
+	local v5 = false
+
+	for _, skin in ipairs(SkinList) do
+		if not skin.tint then
+			continue
+		end
+
+		local id = skin.id
+		v3[id] = rgba(skin.tint[1], skin.tint[2], skin.tint[3]) -- inferred equivalent call
+	end
+
+	local object2 = setmetatable({}, { __mode = "k" })
+
+	local function copyFrame(p2) -- 1 equivalent call inferred from this helper
+		local clone = table.clone(p2)
+		clone.pixels = buffer.create(buffer.len(p2.pixels))
+		buffer.copy(clone.pixels, 0, p2.pixels)
+		return clone
+	end
+
+	local function rebuildRows(state2)
+		local rows = table.create(state2.h)
+
+		for i = 0, state2.h - 1 do
+			local v6 = nil
+			local v7 = {}
+
+			for j = 0, state2.w do
+				local v8
+
+				if j < state2.w then
+					v8 = buffer.readu32(state2.pixels, 4 * (i * state2.w + j)) ~= 0
+				else
+					v8 = false
+				end
+
+				if v8 then
+					v6 = v6 or j
+				elseif v6 then
+					table.insert(v7, v6)
+					table.insert(v7, j)
+					v6 = nil
+				end
+			end
+
+			rows[i] = v7
+		end
+
+		state2.rows = rows
+	end
+	local function pixelAt(data, p2, p3) -- 11 equivalent calls inferred from this helper
+		if p2 < 0 or p3 < 0 or data.w <= p2 or data.h <= p3 then
+			return 0
+		end
+
+		return (buffer.readu32(data.pixels, 4 * (p3 * data.w + p2)))
+	end
+
+	function state.RecolorGraph(p2, callback)
+		if not p2 or p2 == 0 then
+			return p2
+		end
+
+		local clone = copyFrame(p2) -- inferred equivalent call
+
+		for i = 0, buffer.len(clone.pixels) - 4, 4 do
+			local v6 = buffer.readu32(clone.pixels, i)
+
+			if v6 == 0 then
+				continue
+			end
+
+			local v7, v8, v9 = callback(v6 % 256, v6 // 256 % 256, v6 // 65536 % 256)
+			buffer.writeu32(clone.pixels, i, rgba(v7, v8, v9)) -- inferred equivalent call
+		end
+
+		rebuildRows(clone)
+		return clone
+	end
+
+	local function findMouth(data)
+		for i = math.floor(data.h * 0.6), 3, -1 do
+			for j = 0, data.w - 5 do
+				if
+					pixelAt(data, j, i) == 4278190080 -- inferred equivalent call
+					and pixelAt(data, j + 1, i) == 4278190080 -- inferred equivalent call
+					and pixelAt(data, j + 2, i) == 4294967295 -- inferred equivalent call
+					and pixelAt(data, j + 3, i) == 4278190080 -- inferred equivalent call
+					and pixelAt(data, j + 4, i) == 4278190080 -- inferred equivalent call
+				then
+					return j + 2, i
+				end
+			end
+		end
+
+		return nil
+	end
+
+	local function headTop(data)
+		local w = data.w
+		local maxValue = -1
+
+		for i = 0, data.h - 1 do
+			local row = data.rows[i]
+
+			if not (#row > 0) then
+				continue
+			end
+
+			w = math.min(w, row[1])
+			maxValue = math.max(maxValue, row[#row] - 1)
+		end
+
+		if maxValue < w then
+			return nil
+		end
+
+		local v6 = math.floor((w + maxValue) / 2)
+
+		for i = 0, data.h - 1 do
+			if pixelAt(data, v6, i) ~= 0 then -- inferred equivalent call
+				return v6, i
+			end
+		end
+
+		return nil
+	end
+
+	local function earTips(p2)
+		for i = 0, math.min(p2.h - 1, 8) do
+			local row = p2.rows[i]
+
+			if row and #row >= 4 then
+				return {
+					{ math.floor((row[1] + row[2] - 1) / 2), i },
+					{ math.floor((row[#row - 1] + row[#row] - 1) / 2), i }
+				}
+			end
+
+			if row and #row == 2 and row[2] - row[1] > 8 then
+				return {
+					{ row[1] + 1, i },
+					{ row[2] - 2, i }
+				}
+			end
+		end
+
+		return {}
+	end
+
+	local v6 = { "#..", ".#.", ".#.", "..#" }
+	local v7 = {}
+	local function tuftSprite(p2)
+		local v8 = p2 and "r" or "l"
+
+		if v7[v8] then
+			return v7[v8]
+		end
+
+		local count = #v6[1]
+		local count2 = #v6
+		local v9 = {
+			w = count,
+			h = count2,
+			pixels = buffer.create(count * count2 * 4)
+		}
+
+		for i, v10 in ipairs(v6) do
+			for j = 1, count do
+				if v10:sub(j, j) ~= "#" then
+					continue
+				end
+
+				local v11
+
+				if p2 then
+					v11 = count - j
+				else
+					v11 = j - 1
+				end
+
+				buffer.writeu32(v9.pixels, 4 * ((i - 1) * count + v11), 4278190080)
+			end
+		end
+
+		rebuildRows(v9)
+		v7[v8] = v9
+		return v9
+	end
+
+	local function rainbowStep() -- 1 equivalent call inferred from this helper
+		return math.floor(os.clock() * 24 / 2) % 24
+	end
+	local v8 = {}
+	local v9 = 4283487487
+	local v10 = 4278867330
+	local v11 = {
+		blush = {
+			anchor = 7,
+			up = 3,
+			art = { "pp..........pp", "pp..........pp" }
+		},
+		mustache = {
+			anchor = 6,
+			up = 4,
+			art = { "M...........M", "MM.MM...MM.MM", ".MMMM...MMMM.", "...MMMMMMM..." }
+		},
+		shades = {
+			anchor = 7,
+			up = 7,
+			art = { "KWKKKKKKKKKWKK", "KKKKK.....KKKK", "KKKKK.....KKKK" }
+		},
+		floppa = {
+			anchor = 4,
+			up = 4,
+			art = { "k.......k", ".k.....k." }
+		},
+		scarf = {
+			anchor = 15,
+			up = -1,
+			art = {
+				"......Bqqqqqqqqqqqqqqq",
+				".....BQqqqqqqqqqqqqqqq",
+				"....BQQbbbbbbbbbbbbbbb",
+				"....BQQQ..............",
+				"...BQQQQ..............",
+				"...BQQQQ..............",
+				"..BQQQQQ..............",
+				"..BQQQQB..............",
+				".BBBBBB..............."
+			}
+		}
+	}
+
+	local v12 = {
+		p = 4289369855,
+		s = 4282464225,
+		t = 4281147045,
+		M = 4279842650,
+		q = 4285284351,
+		Q = 4285284351,
+		b = 4278190080,
+		B = 4278190080,
+		K = 4279505940,
+		W = 4294967295,
+		w = 4294967295,
+		k = 4278850595
+	}
+
+	local v13 = { "####..", "##.##.", "##..##", "##..##", "##..##", "##.##.", "####.." }
+	local v14 = 4294946650
+	local v15 = 4294962381
+
+	for i = 0, 23 do
+		local color = Color3.fromHSV(i / 24, 0.5, 1)
+		v8[i] = rgba(math.floor(color.R * 255), math.floor(color.G * 255), math.floor(color.B * 255)) -- inferred equivalent call
+	end
+
+	local function skinned(p2, p3, p4, p5)
+		local v16 = p3 .. (p4 and ":red" or "")
+		local v17
+
+		if p3 == "rainbow" and not p4 then
+			v17 = rainbowStep() -- inferred equivalent call
+			v16 = "rainbow:" .. v17
+		end
+
+		local clones = object2[p2]
+
+		if not clones then
+			clones = {}
+			object2[p2] = clones
+		end
+
+		if clones[v16] then
+			return clones[v16]
+		end
+
+		local clone = table.clone(p2)
+		clone.pixels = buffer.create(buffer.len(p2.pixels))
+		buffer.copy(clone.pixels, 0, p2.pixels)
+		local v18
+
+		if p4 then
+			v18 = 4281348335
+		elseif v17 then
+			v18 = v8[v17]
+		else
+			v18 = v3[p3]
+		end
+
+		local v19 = buffer.len(clone.pixels) - 4
+
+		if v18 then
+			for i = 0, v19, 4 do
+				if buffer.readu32(clone.pixels, i) == 4294967295 then
+					buffer.writeu32(clone.pixels, i, v18)
+				end
+			end
+		end
+
+		if p3 == "floppa" and not p4 then
+			local v20 = earTips(p2)
+
+			for _, v21 in ipairs(v20) do
+				for i = 0, 3 do
+					for j = -2, 2 do
+						local v22 = v21[1] + j
+						local v23 = v21[2] + i
+
+						if not (v22 >= 0 and v23 >= 0 and v22 < clone.w and v23 < clone.h) then
+							continue
+						end
+
+						local v24 = 4 * (v23 * clone.w + v22)
+
+						if buffer.readu32(clone.pixels, v24) ~= 0 then
+							buffer.writeu32(clone.pixels, v24, 4278190080)
+						end
+					end
+				end
+			end
+		end
+
+		if p3 == "gold" and not p4 then
+			for i = 0, v19, 4 do
+				local v20 = buffer.readu32(clone.pixels, i)
+
+				if v20 == 4294967295 then
+					buffer.writeu32(clone.pixels, i, v9)
+				elseif v20 == 4278190080 then
+					buffer.writeu32(clone.pixels, i, v10)
+				end
+			end
+		end
+
+		local v20 = v11[p3]
+
+		if v20 then
+			local mouth, v21 = findMouth(p2)
+
+			if mouth then
+				for i, v22 in ipairs(v20.art) do
+					for j = 1, #v22 do
+						local v23 = v22:sub(j, j)
+						local v24 = v12[v23]
+
+						if not v24 then
+							continue
+						end
+
+						local v25 = j - 1 - v20.anchor
+
+						if p5 then
+							v25 = -v25
+						end
+
+						local v26 = mouth + v25
+						local v27 = v21 - v20.up + i - 1
+
+						if not (v26 >= 0 and v27 >= 0 and v26 < clone.w and v27 < clone.h) then
+							continue
+						end
+
+						local v28 = 4 * (v27 * clone.w + v26)
+						local v29
+
+						if v23 == v23:lower() then
+							v29 = v23 ~= v23:upper()
+						else
+							v29 = false
+						end
+
+						if not (not v29 or buffer.readu32(clone.pixels, v28) ~= 0 and buffer.readu32(p2.pixels, v28) == 4294967295) then
+							continue
+						end
+
+						buffer.writeu32(clone.pixels, v28, v24)
+					end
+				end
+
+				rebuildRows(clone)
+			end
+		end
+
+		if p3 == "dalt" and not p4 then
+			local mouth, v21 = findMouth(p2)
+
+			if mouth then
+				for i, v22 in ipairs(v13) do
+					for j = 1, #v22 do
+						local v23 = mouth - 3 + j - 1
+						local v24 = v21 + 2 + i
+
+						if not (v22:sub(j, j) == "#" and v23 >= 0 and v24 >= 0 and v23 < clone.w) then
+							continue
+						end
+
+						if not (v24 < clone.h) then
+							continue
+						end
+
+						local v25 = 4 * (v24 * clone.w + v23)
+
+						if buffer.readu32(p2.pixels, v25) == 4294967295 then
+							buffer.writeu32(clone.pixels, v25, 4294967295)
+						end
+					end
+				end
+
+				rebuildRows(clone)
+			end
+		end
+
+		if p3 == "inverted" then
+			for i = 0, v19, 4 do
+				local v21 = buffer.readu32(clone.pixels, i)
+
+				if v21 == 0 then
+					continue
+				end
+
+				local v22 = v21 % 256
+				local v23 = v21 // 256 % 256
+				local v24 = v21 // 65536 % 256
+				local pixels = clone.pixels
+				buffer.writeu32(pixels, i, rgba(255 - v22, 255 - v23, 255 - v24)) -- inferred equivalent call
+			end
+		elseif p3 == "drool" then
+			local mouth, v21 = findMouth(p2)
+
+			if mouth then
+				local v22 = p5 and -1 or 1
+				local v23 = mouth + v22
+				local function dot(p6, p7, value) -- 6 equivalent calls inferred from this helper
+					local v24 = v23 + p6 * v22
+					local v25 = v21 + p7
+
+					if v24 >= 0 and v25 >= 0 and v24 < clone.w and v25 < clone.h then
+						buffer.writeu32(clone.pixels, 4 * (v25 * clone.w + v24), value)
+					end
+				end
+
+				dot(0, 1, v14) -- inferred equivalent call
+				dot(0, 2, v14) -- inferred equivalent call
+				dot(0, 3, v14) -- inferred equivalent call
+				dot(1, 3, v14) -- inferred equivalent call
+				dot(0, 4, v14) -- inferred equivalent call
+				dot(1, 4, v15) -- inferred equivalent call
+				rebuildRows(clone)
+			end
+		end
+
+		clones[v16] = clone
+		return clone
+	end
+
+	local v16 = {
+		flower = {
+			anchor = 3,
+			gap = 0,
+			art = {
+				"..#.#..",
+				".#P#P#.",
+				"#PPYPP#",
+				".#PPP#.",
+				"..#G#..",
+				"...G...",
+				".GGG...",
+				"..GG...",
+				"...G..."
+			}
+		},
+		partyhat = {
+			anchor = 4,
+			gap = 0,
+			art = {
+				"....O....",
+				"...#R#...",
+				"...#Y#...",
+				"..#RRR#..",
+				"..#YYY#..",
+				".#RRRRR#.",
+				".#YYYYY#.",
+				"#BBBBBBB#"
+			}
+		},
+		halo = {
+			anchor = 4,
+			gap = 5,
+			art = { ".HHHHHHH.", "H.......H", ".HHHHHHH." }
+		}
+	}
+
+	local v17 = {
+		["#"] = 4278190080,
+		P = 4289689855,
+		Y = 4282178815,
+		G = 4282165800,
+		R = 4283448555,
+		B = 4293952070,
+		O = 4291333375,
+		H = 4280865530
+	}
+
+	local v18 = {}
+	local function headSprite(p2, p3)
+		local v19 = p2 .. (p3 and ":m" or "")
+
+		if v18[v19] then
+			return v18[v19]
+		end
+
+		local art = v16[p2].art
+		local count = #art[1]
+		local count2 = #art
+		local v20 = {
+			w = count,
+			h = count2,
+			pixels = buffer.create(count * count2 * 4)
+		}
+
+		for i, v21 in ipairs(art) do
+			for j = 1, count do
+				local v22 = v17[v21:sub(j, j)]
+				local v23
+
+				if p3 then
+					v23 = count - j
+				else
+					v23 = j - 1
+				end
+
+				if v22 then
+					buffer.writeu32(v20.pixels, 4 * ((i - 1) * count + v23), v22)
+				end
+			end
+		end
+
+		rebuildRows(v20)
+		v18[v19] = v20
+		return v20
+	end
+
+	local object3 = setmetatable({}, { __mode = "k" })
+	local function doubled(data)
+		if object3[data] then
+			return object3[data]
+		end
+
+		local v19 = data.w * 2
+		local v20 = data.h * 2
+		local v21 = {
+			w = v19,
+			h = v20,
+			pixels = buffer.create(v19 * v20 * 4)
+		}
+
+		for i = 0, data.h - 1 do
+			for j = 0, data.w - 1 do
+				local v22 = pixelAt(data, j, i) -- inferred equivalent call
+
+				if v22 == 0 then
+					continue
+				end
+
+				for k = 0, 1 do
+					buffer.writeu32(v21.pixels, 4 * ((i * 2 + k) * v19 + j * 2 + 0), v22)
+					buffer.writeu32(v21.pixels, 4 * ((i * 2 + k) * v19 + j * 2 + 1), v22)
+				end
+			end
+		end
+
+		rebuildRows(v21)
+		object3[data] = v21
+		return v21
+	end
+
+	local object4 = setmetatable({}, { __mode = "k" })
+	local function upsideDown(data)
+		if object4[data] then
+			return object4[data]
+		end
+
+		local w = data.w
+		local h = data.h
+		local v19 = {
+			w = w,
+			h = h,
+			pixels = buffer.create(w * h * 4)
+		}
+
+		for i = 0, h - 1 do
+			for j = 0, w - 1 do
+				local v20 = pixelAt(data, j, i) -- inferred equivalent call
+
+				if v20 ~= 0 then
+					buffer.writeu32(v19.pixels, 4 * ((h - 1 - i) * w + j), v20)
+				end
+			end
+		end
+
+		rebuildRows(v19)
+		object4[data] = v19
+		return v19
+	end
+
+	local object5 = setmetatable({}, { __mode = "k" })
+	function state.RotateGraph(data, p2)
+		if not data or data == 0 then
+			return data
+		end
+
+		local v19 = object5[data]
+
+		if not v19 then
+			v19 = {}
+			object5[data] = v19
+		end
+
+		if v19[p2] then
+			return v19[p2]
+		end
+
+		local h = data.h
+		local w = data.w
+		local v20 = {
+			w = h,
+			h = w,
+			pixels = buffer.create(h * w * 4)
+		}
+
+		for i = 0, data.h - 1 do
+			for j = 0, data.w - 1 do
+				local v21 = pixelAt(data, j, i) -- inferred equivalent call
+
+				if v21 == 0 then
+					continue
+				end
+
+				local v22, v23
+
+				if p2 == 1 then
+					v22 = data.h - 1 - i
+					v23 = j
+				else
+					v23 = data.w - 1 - j
+					v22 = i
+				end
+
+				buffer.writeu32(v20.pixels, 4 * (v23 * h + v22), v21)
+			end
+		end
+
+		rebuildRows(v20)
+		v19[p2] = v20
+		return v20
+	end
+
+	local object6 = setmetatable({}, { __mode = "k" })
+	function state.ShrinkGraph(data, p2, p3)
+		if not data or data == 0 then
+			return data
+		end
+
+		local v19 = math.min(1, p2 / data.w, p3 / data.h)
+
+		if v19 >= 1 then
+			return data
+		end
+
+		local v20 = p2 * 1000 + p3
+		local v21 = object6[data]
+
+		if not v21 then
+			v21 = {}
+			object6[data] = v21
+		end
+
+		if v21[v20] then
+			return v21[v20]
+		end
+
+		local v22 = math.max(1, (math.floor(data.w * v19 + 0.5)))
+		local v23 = math.max(1, (math.floor(data.h * v19 + 0.5)))
+		local v24 = {
+			w = v22,
+			h = v23,
+			pixels = buffer.create(v22 * v23 * 4)
+		}
+
+		for i = 0, v23 - 1 do
+			for j = 0, v22 - 1 do
+				local v25 = pixelAt(data, math.floor((j + 0.5) / v19), math.floor((i + 0.5) / v19)) -- inferred equivalent call
+
+				if v25 ~= 0 then
+					buffer.writeu32(v24.pixels, (i * v22 + j) * 4, v25)
+				end
+			end
+		end
+
+		rebuildRows(v24)
+		v21[v20] = v24
+		return v24
+	end
+
+	local object7 = setmetatable({}, { __mode = "k" })
+	function state.SmallGraph(data, p2)
+		if not data or data == 0 then
+			return data
+		end
+
+		local v19 = object7[data]
+
+		if not v19 then
+			v19 = {}
+			object7[data] = v19
+		end
+
+		if v19[p2] then
+			return v19[p2]
+		end
+
+		local v20 = math.max(1, (math.floor(data.w * p2 + 0.5)))
+		local v21 = math.max(1, (math.floor(data.h * p2 + 0.5)))
+		local v22 = {
+			w = v20,
+			h = v21,
+			pixels = buffer.create(v20 * v21 * 4)
+		}
+
+		for i = 0, v21 - 1 do
+			local v23 = math.floor(i / p2)
+			local v24 = math.max(math.floor(i / p2) + 1, (math.floor((i + 1) / p2)))
+
+			for j = 0, v20 - 1 do
+				local v25 = math.floor(j / p2)
+				local v26 = math.max(math.floor(j / p2) + 1, (math.floor((j + 1) / p2)))
+				local count = 0
+				local count2 = 0
+				local v27 = {}
+				local v28 = 0
+				local flag = false
+				local v29 = 0
+
+				for k = v23, math.min(v24, data.h) - 1 do
+					for i2 = v25, math.min(v26, data.w) - 1 do
+						count += 1
+						local v30 = pixelAt(data, i2, k) -- inferred equivalent call
+
+						if v30 == 0 then
+							continue
+						end
+
+						count2 += 1
+
+						if v30 == 4278190080 then
+							flag = true
+						else
+							v27[v30] = (v27[v30] or 0) + 1
+
+							if v28 < v27[v30] then
+								v28 = v27[v30]
+								v29 = v30
+							end
+						end
+					end
+				end
+
+				local v30 = 0
+
+				if flag then
+					v30 = 4278190080
+				elseif count <= count2 * 2 and v29 ~= 0 then
+					v30 = v29
+				end
+
+				if v30 ~= 0 then
+					buffer.writeu32(v22.pixels, (i * v20 + j) * 4, v30)
+				end
+			end
+		end
+
+		rebuildRows(v22)
+		v19[p2] = v22
+		return v22
+	end
+
+	local Players = game:GetService("Players")
+	local localPlayer = Players.LocalPlayer
+
+	function state.drawCat(p2, p3, p4, p5, p6, p7, p8, p9, p10)
+		local v19 = p5 or localPlayer
+
+		if not p6 then
+			if v19 == nil then
+				p6 = false
+			else
+				p6 = v19:GetAttribute("SyobonRed") == true
+			end
+		end
+
+		local v20 = p8 or v19 and v19:GetAttribute("SyobonSkin")
+		local v21 = type(v20) ~= "string" and "none" or v20
+		local v22 = state.mirror == 1
+
+		if v22 then
+			p2 = variant(p2, 0, 0, p2.w, p2.h, true, false, false)
+		end
+
+		local v23 = v16[v21]
+		local v24
+
+		if p6 or v21 ~= "none" and not v23 then
+			v24 = skinned(p2, v21, p6, v22)
+		else
+			v24 = p2
+		end
+
+		local v25 = p9 == 2 and 2 or not (p9 and p9 < 1) and 1 or p9
+
+		if v25 == 2 then
+			v24 = doubled(v24)
+		end
+
+		if v25 < 1 then
+			v24 = state.SmallGraph(v24, v25)
+		end
+
+		if p10 then
+			v24 = upsideDown(v24)
+		end
+
+		local v26
+
+		if p7 == nil then
+			v26 = false
+		else
+			v26 = p7 < 1
+		end
+
+		if v26 then
+			blendBlit(v24, p3, p4, p7)
+		else
+			blit(v24, p3, p4)
+		end
+
+		if v21 == "floppa" and not p6 then
+			for i, v27 in ipairs(earTips(p2)) do
+				local v28 = tuftSprite(i == 2)
+
+				if v25 == 2 then
+					v28 = doubled(v28)
+				end
+
+				if v25 < 1 then
+					v28 = state.SmallGraph(v28, v25)
+				end
+
+				local v29 = p3 + math.floor(v27[1] * v25) - (i == 2 and 0 or v28.w - math.ceil(v25))
+				local v30 = p4 + math.floor(v27[2] * v25) - v28.h
+
+				if p10 then
+					v28 = upsideDown(v28)
+					v30 = p4 + v24.h - math.floor(v27[2] * v25)
+				end
+
+				if v26 then
+					blendBlit(v28, v29, v30, p7)
+				else
+					blit(v28, v29, v30)
+				end
+			end
+		end
+
+		if v23 then
+			local v27, v28 = headTop(p2)
+
+			if v27 then
+				local v29 = headSprite(v21, v22)
+				local v30
+
+				if v22 then
+					v30 = v29.w - 1 - v23.anchor
+				else
+					v30 = v23.anchor
+				end
+
+				if v25 == 2 then
+					v29 = doubled(v29)
+				end
+
+				if v25 < 1 then
+					v29 = state.SmallGraph(v29, v25)
+				end
+
+				local v31 = p3 + math.floor(v27 * v25 - v30 * v25)
+				local v32 = p4 + math.floor(v28 * v25) - v29.h - math.floor(v23.gap * v25)
+
+				if p10 then
+					v29 = upsideDown(v29)
+					v32 = p4 + v24.h - math.floor(v28 * v25) + math.floor(v23.gap * v25)
+				end
+
+				if v26 then
+					blendBlit(v29, v31, v32, p7)
+				else
+					blit(v29, v31, v32)
+				end
+			end
+		end
+	end
+	function state.DrawVertTurnGraph(p2, p3, p4)
+		if not p4 or p4 == 0 then
+			return
+		end
+
+		blit(variant(p4, 0, 0, p4.w, p4.h, true, true, false), p2 - math.floor(p4.w / 2), p3 - math.floor(p4.h / 2))
+	end
+
+	state.GetColor = rgba
+	function state.setcolor(p2, p3, p4)
+		color2 = rgba(p2, p3, p4) -- inferred equivalent call
+		state.color = color2
+	end
+	function state.setc0()
+		state.setcolor(0, 0, 0)
+	end
+	function state.setc1()
+		state.setcolor(255, 255, 255)
+	end
+	function state.fillrect(value, p2, p3, p4)
+		local v19 = math.clamp(value, 0, viewRight)
+		local v20 = math.clamp(value + p3, 0, viewRight)
+
+		if v20 <= v19 then
+			return
+		end
+
+		for i = math.max(p2, 0), math.min(p2 + p4, 420) - 1 do
+			rowFill(i, v19, v20)
+		end
+	end
+
+	function state.CopyArea(value, value2, p2, p3)
+		local v19 = math.clamp(value, 0, viewRight)
+		local v20 = math.clamp(value + p2, 0, viewRight)
+		local v21 = math.clamp(value2, 0, 420)
+		local v22 = math.clamp(value2 + p3, 0, 420)
+
+		if v20 <= v19 or v22 <= v21 then
+			return nil
+		end
+
+		local v23 = v20 - v19
+		local v24 = {
+			x = v19,
+			y = v21,
+			w = v23,
+			h = v22 - v21,
+			data = buffer.create(v23 * (v22 - v21) * 4)
+		}
+
+		for i = v21, v22 - 1 do
+			buffer.copy(v24.data, (i - v21) * v23 * 4, buf, (i * viewRight + v19) * 4, v23 * 4)
+		end
+
+		return v24
+	end
+
+	function state.FadeArea(data, value)
+		if not data then
+			return
+		end
+
+		local v19 = math.clamp(value, 0, 1)
+
+		for i = 0, data.h - 1 do
+			local v20 = ((data.y + i) * viewRight + data.x) * 4
+			local v21 = i * data.w * 4
+
+			for j = 0, data.w * 4 - 1 do
+				if j % 4 == 3 then
+					continue
+				end
+
+				local v22 = buffer.readu8(data.data, v21 + j)
+				local v23 = buffer.readu8(buf, v20 + j)
+
+				if v23 ~= v22 then
+					buffer.writeu8(buf, v20 + j, (math.floor(v22 + (v23 - v22) * v19 + 0.5)))
+				end
+			end
+		end
+	end
+	function state.drawrect(p2, p3, p4, p5)
+		if p4 <= 0 or p5 <= 0 then
+			return
+		end
+
+		state.fillrect(p2, p3, p4, 1)
+		state.fillrect(p2, p3 + p5 - 1, p4, 1)
+		state.fillrect(p2, p3, 1, p5)
+		state.fillrect(p2 + p4 - 1, p3, 1, p5)
+	end
+	function state.drawline(total, total2, p2, p3)
+		local v19 = math.abs(p2 - total)
+		local v20 = -math.abs(p3 - total2)
+		local v21 = total < p2 and 1 or -1
+		local v22 = total2 < p3 and 1 or -1
+		local v23 = v19 + v20
+
+		while true do
+			state.fillrect(total, total2, 1, 1)
+
+			if total == p2 and total2 == p3 then
+				break
+			end
+
+			local v24 = v23 * 2
+
+			if v20 <= v24 then
+				v23 += v20
+				total += v21
+			end
+
+			if not (v24 <= v19) then
+				continue
+			end
+
+			v23 += v19
+			total2 += v22
+		end
+	end
+	local function ellipse(p2, p3, p4, p5, p6)
+		if p4 <= 0 or p5 <= 0 then
+			return
+		end
+
+		for i = math.max(-p5, -p3), math.min(p5, 420 - p3 - 1) do
+			local v19 = math.floor(p4 * math.sqrt(1 - (i / p5) ^ 2) + 0.5)
+
+			if p6 then
+				state.fillrect(p2 - v19, p3 + i, v19 * 2 + 1, 1)
+			else
+				local v20 = math.max(
+					1,
+					v19 - math.floor(p4 * math.sqrt(1 - (math.min(p5, math.abs(i) + 1) / p5) ^ 2) + 0.5)
+				)
+				state.fillrect(p2 - v19, p3 + i, v20, 1)
+				state.fillrect(p2 + v19 - v20 + 1, p3 + i, v20, 1)
+			end
+		end
+	end
+	function state.fillarc(p2, p3, p4, p5)
+		ellipse(p2, p3, p4, p5, true)
+	end
+	function state.drawarc(p2, p3, p4, p5)
+		ellipse(p2, p3, p4, p5, false)
+	end
+	function state.FillScreen()
+		state.fillrect(0, 0, viewRight, 420)
+	end
+
+	function state.SetFontSize(p2)
+		v4 = p2
+	end
+	function state.ChangeFontType(p2)
+		v5 = p2 == 1
+	end
+	local function textPass(total, p2, p3, list, value)
+		local v19 = value or 1
+
+		for _, v20 in utf8.codes(p3) do
+			local v21 = list[v20] or list[63]
+
+			for i = 2, #v21, 3 do
+				local v22 = math.floor(p2 + v21[i] * v19)
+				local v23 = math.floor(p2 + (v21[i] + 1) * v19) - 1
+				local v24 = math.floor(total + v21[i + 1] * v19)
+				local v25 = math.floor(total + (v21[i + 1] + v21[i + 2]) * v19)
+
+				for j = math.max(0, v22), math.min(419, v23) do
+					rowFill(j, math.max(v24, 0), math.min(v25, viewRight))
+				end
+			end
+
+			total += v21[1] * v19
+		end
+	end
+	function state.DrawString(p2, p3, p4, p5)
+		if p4 == "" or p4 == 0 or p3 >= 420 or p3 + v4 + 8 <= 0 then
+			return
+		end
+
+		local v19 = color2
+		local v20 = Glyphs[v4] or Glyphs[16]
+
+		if v5 then
+			color2 = 4278190080
+
+			for i = -1, 1 do
+				textPass(p2 + -1, p3 + i, p4, v20)
+
+				if i ~= 0 then
+					textPass(p2 + 0, p3 + i, p4, v20)
+				end
+
+				textPass(p2 + 1, p3 + i, p4, v20)
+			end
+		end
+
+		color2 = p5
+		textPass(p2, p3, p4, v20)
+		color2 = v19
+	end
+	function state.DrawCenteredString(p2, p3, p4, p5, value)
+		local v19 = Glyphs[p5] or Glyphs[16]
+		local v20 = value or 1
+		local total = 0
+
+		for _, v21 in utf8.codes(p3) do
+			total += (v19[v21] or v19[63])[1] * v20
+		end
+
+		local v21 = color2
+		color2 = p4
+		textPass(math.floor((viewRight - total) / 2), p2, p3, v19, v20)
+		color2 = v21
+	end
+
+	function state.DrawScaledString(p2, p3, p4, p5, p6, value)
+		local v19 = Glyphs[p6] or Glyphs[16]
+		local v20 = color2
+		color2 = p5
+		textPass(math.floor(p2), p3, p4, v19, value or 1)
+		color2 = v20
+	end
+	function state.DrawFormatString(p2, p3, p4, formatString, ...)
+		state.DrawString(p2, p3, string.format(formatString, ...), p4)
+	end
+
+	local v19 = nil
+
+	function state.SetFlipFocus(p2, p3, p4, p5, value)
+		local v20 = math.max(0, (math.floor(p2)))
+		local v21 = math.max(0, (math.floor(p3)))
+		local v22 = math.min(viewRight - v20, (math.floor(p4)))
+		local v23 = math.min(420 - v21, (math.floor(p5)))
+
+		if v22 > 0 and v23 > 0 then
+			v19 = {
+				v20,
+				v21,
+				v22,
+				v23,
+				value or 0.5
+			}
+		end
+	end
+
+	function state.CaptureScreen(p2)
+		local selected = p2 or buffer.create(viewRight * 420 * 4)
+		buffer.copy(selected, 0, buf)
+		return selected
+	end
+
+	function state.DrawScreenCopy(p2)
+		if p2 and buffer.len(p2) == buffer.len(buf) then
+			buffer.copy(buf, 0, p2)
+		end
+	end
+	function state.ScreenFlip()
+		v:WritePixelsBuffer(Vector2.zero, vector2, buf)
+
+		if v19 then
+			local v20 = v19[1]
+			local v21 = v19[2]
+			local v22 = v19[3]
+			local v23 = v19[4]
+			local v24 = v19[5]
+			v19 = nil
+			v:DrawRectangle(Vector2.zero, vector2, Color3.new(0, 0, 0), 1 - v24, Enum.ImageCombineType.BlendSourceOver)
+			local buf3 = buffer.create(v22 * v23 * 4)
+
+			for i = 0, v23 - 1 do
+				buffer.copy(buf3, i * v22 * 4, buf, ((v21 + i) * viewRight + v20) * 4, v22 * 4)
+			end
+
+			v:WritePixelsBuffer(Vector2.new(v20, v21), Vector2.new(v22, v23), buf3)
+		end
+	end
+end
+=== END game.ReplicatedStorage.SyobonAction.Renderer ===

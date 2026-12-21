@@ -1,0 +1,1248 @@
+=== DecompiledScripts chunk 5 ===
+=== contains 2 script(s) ===
+=== scripts: game.ReplicatedStorage.SyobonAction.Editor, game.ReplicatedStorage.SyobonAction.GDModes ===
+=== total bytes in this chunk: 26897 ===
+
+
+=== BEGIN game.ReplicatedStorage.SyobonAction.Editor ===
+-- game.ReplicatedStorage.SyobonAction.Editor
+-- class: ModuleScript
+-- method: local
+-- decompiled: 2026-12-21 23:46:07 UTC
+-- ------------------------------------------------------------
+-- decompile failed: Tovek could not read this bytecode
+=== END game.ReplicatedStorage.SyobonAction.Editor ===
+
+
+=== BEGIN game.ReplicatedStorage.SyobonAction.GDModes ===
+-- game.ReplicatedStorage.SyobonAction.GDModes
+-- class: ModuleScript
+-- method: local
+-- decompiled: 2026-12-21 23:46:07 UTC
+-- ------------------------------------------------------------
+-- Rosemary: Decompiled in 0.1s
+
+return function(state)
+	local result = {}
+	state.GD = result
+	local getColor = state.GetColor
+	local color = getColor(0, 0, 0)
+	local color2 = getColor(255, 255, 255)
+
+	local function makePic(p, p2, fn)
+		local buf = buffer.create(p * p2 * 4)
+
+		for i = 0, p2 - 1 do
+			for j = 0, p - 1 do
+				local v = fn(j, i)
+
+				if v then
+					buffer.writeu32(buf, 4 * (i * p + j), v)
+				end
+			end
+		end
+
+		return state.MakeGraph(p, p2, buf)
+	end
+
+	local function shapeAt(callback, p, p2): nil | string
+		if not callback(p + 0.5, p2 + 0.5) then
+			return nil
+		end
+
+		if
+			callback(p - 0.5, p2 + 0.5)
+			and callback(p + 1.5, p2 + 0.5)
+			and callback(p + 0.5, p2 - 0.5)
+			and callback(p + 0.5, p2 + 1.5)
+		then
+			return "fill"
+		end
+
+		return "edge"
+	end
+
+	local function fromArt(list, p, p2) -- 2 equivalent calls inferred from this helper
+		local v = #list
+		local count = #list[1]
+		return makePic(count, v, function(p3, p4)
+			local v2
+
+			if p2 then
+				v2 = count - p3
+			else
+				v2 = p3 + 1
+			end
+
+			return p[list[p4 + 1]:sub(v2, v2)]
+		end)
+	end
+
+	local function ellipse(p, p2, p3, p4) -- 3 equivalent calls inferred from this helper
+		return function(p5, p6): boolean
+			return ((p5 - p) / p3) ^ 2 + ((p6 - p2) / p4) ^ 2 <= 1
+		end
+	end
+
+	local function ring(p, p2, p3, p4, p5, p6) -- 2 equivalent calls inferred from this helper
+		return function(p7, p8): boolean
+			local v = p3
+
+			if p6 then
+				v += math.floor(p8 / 4) % 2 == 0 and 1.5 or -0.5
+			end
+
+			return ((p7 - p) / v) ^ 2 + ((p8 - p2) / p4) ^ 2 <= 1
+				and ((p7 - p) / (p3 - p5)) ^ 2 + ((p8 - p2) / (p4 - p5)) ^ 2 > 1
+		end
+	end
+
+	result.MINI_SCALE = 0.6
+
+	result.PORTAL_COLORS = {
+		jetpack = { 255, 80, 200 },
+		cat = { 60, 205, 80 },
+		wave = { 40, 160, 255 },
+		mini = { 235, 70, 235 }
+	}
+
+	local v = {
+		jetpack = { ".##.", "#WW#", "#GG#", "#WW#", ".##.", ".OO." },
+		cat = { "#...#", "##.##", "#####", "#W#W#", ".###." },
+		wave = { "#....", "###..", "#####", "###..", "#...." }
+	}
+
+	local v2 = { ["#"] = color, W = color2, G = getColor(150, 150, 150), O = getColor(255, 150, 0) }
+	local pics = {}
+
+	function result.portalPic(p, p2)
+		local v3 = p .. (p2 and ":icon" or "")
+
+		if pics[v3] then
+			return pics[v3]
+		end
+
+		local v4 = result.PORTAL_COLORS[p]
+		local color3 = getColor(v4[1], v4[2], v4[3])
+		local color4 = getColor(
+			v4[1] + math.floor((255 - v4[1]) * 0.6),
+			v4[2] + math.floor((255 - v4[2]) * 0.6),
+			v4[3] + math.floor((255 - v4[3]) * 0.6)
+		)
+		local color5 = getColor(math.floor(v4[1] * 0.45), math.floor(v4[2] * 0.45), (math.floor(v4[3] * 0.45)))
+		local v5, v6
+
+		if p2 then
+			v5 = 28
+			v6 = 28
+		else
+			v5 = 58
+			v6 = 29
+		end
+
+		local v7 = p == "mini"
+		local v8 = p2 and 2.2 or 3.2
+		local v9 = v5 / 2 - (not v7 and 3.5 or v8 * 2 + 1.5)
+		local v10 = ring(10, v5 / 2, 9, v9, p2 and 4 or 5, v7 and not p2) -- inferred equivalent call
+		local v11 = ring(17, v5 / 2, 7.5, v9, 3.5) -- inferred equivalent call
+		local v12 = ellipse(22.5, v5 / 2, 6.6, 6.6) -- inferred equivalent call
+		local fn = v7 and function(p3, p4)
+			return ellipse(10, v8, v8, v8)(p3, p4) or ellipse(10, v5 - v8, v8, v8)(p3, p4) -- inferred equivalent call
+		end or nil
+		local v13 = v[p]
+		local v14 = v13 and #v13[1] or 0
+		local v15 = v13 and #v13 or 0
+		local v16 = 23 - math.floor(v14 / 2)
+		local v17 = math.floor(v5 / 2) - math.floor(v15 / 2) + 1
+		local pic = makePic(v6, v5, function(p3, p4)
+			local v18 = shapeAt(v10, p3, p4)
+
+			if v18 then
+				if v18 == "edge" then
+					return color
+				end
+
+				if p3 < 4 or p3 < 6 and math.abs(p4 - v5 / 2) < v9 * 0.6 then
+					return color4
+				end
+
+				return color3
+			else
+				local v19 = v13 and shapeAt(v12, p3, p4)
+
+				if v19 then
+					if v19 == "edge" then
+						return color
+					end
+
+					local v20 = p4 - v17 + 1
+					local v21 = p3 - v16 + 1
+					return v20 >= 1 and v20 <= v15 and v21 >= 1 and v21 <= v14 and v2[v13[v20]:sub(v21, v21)] or color4
+				else
+					local v20 = fn and shapeAt(fn, p3, p4)
+
+					if v20 then
+						if v20 == "edge" then
+							return color
+						end
+
+						return color3
+					else
+						local v21 = p3 > 10 and shapeAt(v11, p3, p4)
+
+						if not v21 then
+							return nil
+						end
+
+						if v21 == "edge" then
+							return color
+						end
+
+						if math.floor(p4 / 3) % 2 == 0 then
+							return color5
+						end
+
+						return color
+					end
+				end
+			end
+		end)
+
+		pics[v3] = pic
+		return pic
+	end
+
+	local v3 = {
+		".######.",
+		"#LWWWWW#",
+		"#LWWWWW#",
+		"#LWWWWW#",
+		"#LWWWWW#",
+		"########",
+		"#GGGGGG#",
+		"#GGGGGG#",
+		"########",
+		"#LWWWWW#",
+		"#LWWWWW#",
+		"#LWWWWW#",
+		"#LWWWWW#",
+		"#LWWWWW#",
+		".######.",
+		"..####..",
+		"..#GG#..",
+		"..####.."
+	}
+
+	local v4 = {
+		{
+			".OOOOOO.",
+			"OYYYYYYO",
+			"OYYWWYYO",
+			".OYYYYO.",
+			".OYYYYO.",
+			"..OYYO..",
+			"..OYYO..",
+			"...OO..."
+		},
+		{
+			".OOOOOO.",
+			"OYYYYYYO",
+			"OYYWWYYO",
+			"OYYWWYYO",
+			".OYYYYO.",
+			".OYYYYO.",
+			"..OYYO..",
+			"..OYYO..",
+			"...OO...",
+			"...O...."
+		}
+	}
+
+	local v5 = {
+		["#"] = color,
+		W = color2,
+		L = getColor(215, 215, 215),
+		G = getColor(150, 150, 150),
+		O = getColor(255, 120, 0),
+		Y = getColor(255, 220, 40)
+	}
+
+	local v6 = {}
+	local function jetPic(p, gdMini, p2)
+		local v7 = p .. (gdMini and "m" or "") .. (p2 and "l" or "r")
+
+		if v6[v7] then
+			return v6[v7]
+		end
+
+		local v8
+
+		if p == "tank" then
+			v8 = v3
+		else
+			v8 = if p == "flame1" then v4[1] else v4[2]
+		end
+
+		local selected = fromArt(v8, v5, p2) -- inferred equivalent call
+
+		if gdMini then
+			selected = state.SmallGraph(selected, result.MINI_SCALE)
+		end
+
+		v6[v7] = selected
+		return selected
+	end
+
+	local pics2 = {}
+	local function dartPic(p, p2)
+		local v7 = string.format("%.3f:%d", p, p2)
+
+		if pics2[v7] then
+			return pics2[v7]
+		end
+
+		local v8 = p2 / 2
+		local v9 = p2 * 0.92
+		local v10 = p2 * 0.62
+		local v11 = math.cos(p)
+		local v12 = math.sin(p)
+		local function inside(p3, p4): boolean
+			local v13 = p3 - v8
+			local v14 = p4 - v8
+			local v15 = v13 * v11 + v14 * v12
+			local v16 = -v13 * v12 + v14 * v11
+
+			if v15 < -v9 / 2 or v9 / 2 < v15 or (v9 / 2 - v15) / v9 * (v10 / 2) < math.abs(v16) then
+				return false
+			end
+
+			return -v9 / 2 + v9 * 0.3 * (1 - math.abs(v16) / (v10 / 2)) <= v15
+		end
+
+		local pic = makePic(p2, p2, function(p3, p4)
+			local v13 = shapeAt(inside, p3, p4)
+
+			if v13 == "edge" then
+				return color
+			elseif v13 == "fill" then
+				return color2
+			end
+
+			return nil
+		end)
+
+		pics2[v7] = pic
+		return pic
+	end
+
+	result.SLOPE_SHAPES = {
+		slope = { 1, 1 },
+		gentle = { 2, 1 },
+		steep = { 1, 2 }
+	}
+	result.SLOPE_DIRS = {
+		[0] = "rises to the right",
+		"rises to the left",
+		"ceiling, high on the left",
+		"ceiling, high on the right"
+	}
+
+	local function slopeInside(p, p2, p3) -- 2 equivalent calls inferred from this helper
+		return function(p4, p5): boolean
+			if p4 < 0 or p5 < 0 or p2 < p4 or p3 < p5 then
+				return false
+			end
+
+			local v7 = p4 * p3 / p2
+
+			if p == 0 then
+				return p3 - v7 <= p5
+			elseif p == 1 then
+				return v7 <= p5
+			elseif p == 2 then
+				return p5 <= p3 - v7
+			end
+
+			return p5 <= v7
+		end
+	end
+
+	local v7 = {}
+	local count = 0
+	local v8 = {
+		[1] = true,
+		[2] = true,
+		[3] = true,
+		[4] = true,
+		[5] = true,
+		[6] = true,
+		[8] = true
+	}
+	function result.setWorld(options, callback)
+		table.clear(v7)
+		count += 1
+
+		for _, tile in pairs(options or {}) do
+			local part = callback(tile.id)
+
+			if not (part and (part.kind == "grid" and not part.enemy and v8[part.code] or part.kind == "block" or part.kind == "trapblock" or part.kind == "slope")) then
+				continue
+			end
+
+			local w = part.w or 1
+			local h = part.h or 1
+
+			for i = 0, w - 1 do
+				for j = 0, h - 1 do
+					v7[(tile.c + i) * 100 + tile.r + j] = { tile = tile, part = part }
+				end
+			end
+		end
+	end
+
+	local function solidPixel(p, p2)
+		local v9 = math.floor(p / 29)
+		local v10 = math.floor(p2 / 29)
+		local v11 = v7[v9 * 100 + v10]
+
+		if not v11 then
+			return false
+		end
+
+		if v11.part.kind ~= "slope" then
+			return true
+		end
+
+		local v12 = result.SLOPE_SHAPES[v11.part.shape]
+		return slopeInside(v11.tile.rot or 0, v12[1] * 29, v12[2] * 29)(p - v11.tile.c * 29, p2 - v11.tile.r * 29) -- inferred equivalent call
+	end
+
+	local v9 = {}
+
+	function result.slopePic(p, p2, value, state2)
+		local gdPicTheme = value or 1
+		local v10 = result.SLOPE_SHAPES[p]
+		local v11 = v10[1] * 29
+		local v12 = v10[2] * 29
+		local joined
+
+		if state2 and state2.c then
+			if state2.gdPic and state2.gdPicVersion == count and state2.gdPicTheme == gdPicTheme then
+				return state2.gdPic
+			end
+
+			local v13 = table.create(2 * (v11 + v12))
+			local v14 = state2.c * 29
+			local v15 = state2.r * 29
+
+			for i = 0, v11 - 1 do
+				table.insert(v13, solidPixel(v14 + i + 0.5, v15 - 0.5) and "1" or "0")
+				table.insert(v13, solidPixel(v14 + i + 0.5, v15 + v12 + 0.5) and "1" or "0")
+			end
+
+			for i = 0, v12 - 1 do
+				table.insert(v13, solidPixel(v14 - 0.5, v15 + i + 0.5) and "1" or "0")
+				table.insert(v13, solidPixel(v14 + v11 + 0.5, v15 + i + 0.5) and "1" or "0")
+			end
+
+			joined = table.concat(v13)
+
+			if not joined:find("1") then
+				joined = nil
+			end
+		end
+
+		local v13 = p .. p2 .. ":" .. gdPicTheme .. ":" .. (joined or "")
+		local gdPic = v9[v13]
+
+		if not gdPic then
+			gdPic = result.buildSlopePic(p, p2, gdPicTheme, state2, joined)
+			v9[v13] = gdPic
+		end
+
+		if state2 and state2.c then
+			local gdPicVersion = count
+			state2.gdPic = gdPic
+			state2.gdPicVersion = gdPicVersion
+			state2.gdPicTheme = gdPicTheme
+		end
+
+		return gdPic
+	end
+
+	function result.buildSlopePic(p, p2, p3, p4, p5)
+		local v10 = result.SLOPE_SHAPES[p]
+		local v11 = v10[1] * 29
+		local v12 = v10[2] * 29
+		local v13 = p3 == 2 and 30 or p3 == 3 and 60 or 0
+		local v14 = state.grap[(p3 == 3 and 5 or 6) + v13][1]
+		local v15 = slopeInside(p2, v11, v12) -- inferred equivalent call
+		local v16 = not p5 and 0 or p4.c * 29
+		local v17 = not p5 and 0 or p4.r * 29
+
+		local function filled(p6, p7) -- 4 equivalent calls inferred from this helper
+			if v15(p6, p7) then
+				return true
+			end
+
+			if not p5 or p6 >= 0 and p6 <= v11 and p7 >= 0 and p7 <= v12 then
+				return false
+			end
+
+			return solidPixel(v16 + p6, v17 + p7)
+		end
+
+		return (makePic(v11 + 1, v12 + 1, function(p6, p7)
+			if not v15(p6 + 0.5, p7 + 0.5) then
+				return nil
+			end
+
+			local v18 = filled(p6 - 0.5, p7 + 0.5) -- inferred equivalent call
+			local v19
+
+			if v18 then
+				if filled(p6 + 1.5, p7 + 0.5) then -- inferred equivalent call
+					if filled(p6 + 0.5, p7 - 0.5) then -- inferred equivalent call
+						v19 = filled(p6 + 0.5, p7 + 1.5) and "fill" or "edge" -- inferred equivalent call
+					else
+						v19 = "edge"
+					end
+				else
+					v19 = "edge"
+				end
+			else
+				v19 = "edge"
+			end
+
+			if v19 == "edge" then
+				return color
+			end
+
+			if v19 ~= "fill" then
+				return nil
+			end
+
+			if v14 and v14 ~= 0 and v14.pixels then
+				local v20 = buffer.readu32(
+					v14.pixels,
+					4 * (p7 % math.min(v14.h, 29) * v14.w + p6 % math.min(v14.w, 29))
+				)
+
+				if v20 ~= 0 then
+					return v20
+				end
+			end
+
+			return getColor(150, 90, 40)
+		end))
+	end
+
+	function result.slopeFrom(p, tile, px, py)
+		local v10 = result.SLOPE_SHAPES[p.shape]
+		return {
+			x = px * 100,
+			y = py * 100,
+			w = v10[1] * 29 * 100,
+			h = v10[2] * 29 * 100,
+			rot = tile.rot or 0,
+			shape = p.shape,
+			px = px,
+			py = py,
+			tile = tile
+		}
+	end
+
+	local v10 = {}
+	local v11 = false
+	local v12 = false
+	local v13 = nil
+	function state.GdReset()
+		state.gdMode = nil
+		state.gdMini = false
+		state.gdZoom = nil
+		table.clear(v10)
+		v11 = false
+		v13 = nil
+
+		for _, v14 in ipairs(state.gdPortals or {}) do
+			v14.inside = false
+		end
+	end
+	local function sizeFor(p, p2)
+		if p == "wave" then
+			local selected = p2 and 700 or 1100
+			return selected, selected
+		end
+
+		local selected = p2 and 1800 or 3000
+
+		if p2 then
+			return selected, 2200
+		end
+
+		return selected, 3600
+	end
+
+	function result.setState(gdMode, gdMini)
+		local mnobia = state.mnobia
+		local mnobib = state.mnobib
+		local v14 = state.gdMode == "wave"
+		state.gdMode = gdMode
+		state.gdMini = gdMini
+		local gdZoom
+
+		if gdMini then
+			gdZoom = result.MINI_SCALE
+		end
+
+		state.gdZoom = gdZoom
+		local mnobia2, mnobib2
+
+		if gdMode == "wave" then
+			mnobia2 = gdMini and 700 or 1100
+			mnobib2 = mnobia2
+		else
+			mnobia2 = gdMini and 1800 or 3000
+			mnobib2 = if gdMini then 2200 else 3600
+		end
+
+		state.ma += math.floor((mnobia - mnobia2) / 2)
+
+		if gdMode == "wave" or v14 then
+			state.mb += math.floor((mnobib - mnobib2) / 2)
+		else
+			state.mb += mnobib - mnobib2
+		end
+
+		state.mnobia = mnobia2
+		state.mnobib = mnobib2
+
+		if gdMode ~= "wave" then
+			table.clear(v10)
+		end
+
+		v13 = nil
+	end
+
+	function state.GdGoal()
+		if state.gdMode or state.gdMini then
+			result.setState(nil, false)
+		end
+	end
+
+	local function jumpHeld(): boolean -- 3 equivalent calls inferred from this helper
+		return state.CheckHitKey("Z") == 1
+			or state.CheckHitKey("UP") == 1
+			or (state.SDL_JoystickGetButton(state.joystick, 0) or 0) ~= 0
+	end
+
+	local function active(): boolean -- 2 equivalent calls inferred from this helper
+		return state.customStage ~= nil and state.mtype == 0 and state.mhp >= 1
+	end
+
+	result.WAVE_SPEED = 600
+
+	function state.GdMove()
+		if state.gdMode and active() then -- inferred equivalent call
+			local v14 = state.gflip and -1 or 1
+
+			if state.gdMode == "jetpack" then
+				state.md -= v14 * 100
+				local v15, v16, v17
+
+				if state.gdMini then
+					v15 = 115
+					v16 = 900
+					v17 = 85
+				else
+					v15 = 95
+					v16 = 850
+					v17 = 70
+				end
+
+				local v18 = jumpHeld() -- inferred equivalent call
+				local v19 = state
+				local md = v19.md
+
+				if v18 then
+					v17 = -v15
+				end
+
+				v19.md = md + v17 * v14
+
+				if v18 and state.mzimen == 1 and state.md * v14 > -350 then
+					state.md = v14 * -350
+				end
+
+				state.md = math.clamp(state.md, -v16, v16)
+			elseif state.gdMode == "wave" then
+				state.mc = result.WAVE_SPEED
+				state.mmuki = 1
+				local v15 = result.WAVE_SPEED * (state.gdMini and 2 or 1)
+
+				if jumpHeld() then -- inferred equivalent call
+					v15 = -v15
+				end
+
+				state.md = v15 * v14
+			end
+
+			if state.mb < -1200 then
+				state.mb = -1200
+
+				if state.md < 0 then
+					state.md = 0
+				end
+			end
+		end
+	end
+
+	local function surfaceAt(data, p)
+		local v14 = math.clamp(p - data.x, 0, data.w) * data.h / data.w
+
+		if data.rot == 0 then
+			return data.y + data.h - v14
+		end
+
+		if data.rot == 1 then
+			return data.y + v14
+		end
+
+		if data.rot == 2 then
+			return data.y + data.h - v14
+		end
+
+		return data.y + v14
+	end
+
+	local function slopeCollide(): boolean
+		local v14 = state.gdMode == "wave"
+		local v15 = false
+
+		for _, v16 in ipairs(state.gdSlopes or {}) do
+			local v17 = state.ma + state.fx
+			local v18 = state.mb + state.fy
+			local v19 = v17 + state.mnobia
+			local v20 = v18 + state.mnobib
+
+			if not (v16.x < v19 and v17 < v16.x + v16.w and v16.y < v20 and v18 < v16.y + v16.h) then
+				continue
+			end
+
+			local v21 = 1800 + math.abs(state.mc) * v16.h / v16.w + 300
+
+			if v16.rot <= 1 then
+				local v22 = if v16.rot == 0 then v19 else v17
+				local v23 = surfaceAt(v16, v22)
+
+				if v23 < v20 then
+					local v24 = v20 - v23
+
+					if v24 <= v21 and (state.md >= -300 or v14) then
+						state.mb -= v24
+
+						if state.md > 0 then
+							state.md = 0
+						end
+
+						if not state.gflip then
+							state.mzimen = 1
+						end
+
+						v15 = true
+					elseif v16.y + v16.h - 1800 <= v18 and state.md < 0 then
+						state.mb += v16.y + v16.h - v18
+						state.md = 0
+
+						if state.gflip then
+							state.mzimen = 1
+						end
+					else
+						if v14 then
+							result.crash = string.format("floor slope pen %d tol %d md %d", v24, v21, state.md)
+							return true
+						end
+
+						if v16.rot == 0 then
+							state.ma += v16.x + v16.w - v17
+						else
+							state.ma -= v19 - v16.x
+						end
+
+						state.mc = 0
+					end
+				elseif
+					(v11 or v12)
+					and state.md >= 0
+					and state.md <= 300
+					and not state.gflip
+					and state.gdMode ~= "wave"
+					and v23 - v20 <= math.abs(state.mc) * v16.h / v16.w + 400
+				then
+					state.mb += v23 - v20
+					state.md = 0
+					state.mzimen = 1
+					v15 = true
+				end
+			else
+				local v22 = if v16.rot == 2 then v17 else v19
+				local v23 = surfaceAt(v16, v22)
+
+				if v18 < v23 then
+					local v24 = v23 - v18
+
+					if v24 <= v21 and (state.md <= 300 or v14) then
+						state.mb += v24
+
+						if state.md < 0 then
+							state.md = 0
+						end
+
+						if state.gflip then
+							state.mzimen = 1
+						end
+					elseif v20 <= v16.y + 1800 and state.md > 0 then
+						state.mb -= v20 - v16.y
+						state.md = 0
+
+						if not state.gflip then
+							state.mzimen = 1
+						end
+
+						v15 = true
+					else
+						if v14 then
+							return true
+						end
+
+						if v16.rot == 2 then
+							state.ma -= v19 - v16.x
+						else
+							state.ma += v16.x + v16.w - v17
+						end
+
+						state.mc = 0
+					end
+				end
+			end
+		end
+
+		v11 = v15
+		return false
+	end
+
+	function state.GdEnemySlopes(p)
+		local gdSlopes = state.gdSlopes
+
+		if not state.customStage or not gdSlopes or #gdSlopes == 0 then
+			return
+		end
+
+		for _, gdSlope in ipairs(gdSlopes) do
+			local v14 = state.aa[p]
+			local v15 = state.ab[p]
+			local v16 = v14 + state.anobia[p]
+			local v17 = v15 + state.anobib[p]
+
+			if not (gdSlope.x < v16 and v14 < gdSlope.x + gdSlope.w and gdSlope.y - 1000 < v17 and v15 < gdSlope.y + gdSlope.h) then
+				continue
+			end
+
+			local v18 = math.abs(state.aacta[p] or 0) + math.abs(state.ac[p] or 0)
+			local v19 = 1800 + v18 * gdSlope.h / gdSlope.w + 300
+
+			if gdSlope.rot <= 1 then
+				local v20 = if gdSlope.rot == 0 then v16 else v14
+				local v21 = v17 - surfaceAt(gdSlope, v20)
+
+				if v21 > 0 and v21 <= v19 and state.ad[p] >= -300 then
+					state.ab[p] -= v21
+
+					if state.ad[p] > 0 then
+						state.ad[p] = 0
+					end
+
+					state.axzimen[p] = 1
+				elseif v19 < v21 and gdSlope.y < v17 then
+					if (v14 + v16) / 2 < gdSlope.x + gdSlope.w / 2 then
+						state.aa[p] -= v16 - gdSlope.x
+						state.amuki[p] = 0
+					else
+						state.aa[p] += gdSlope.x + gdSlope.w - v14
+						state.amuki[p] = 1
+					end
+
+					state.aacta[p] = 0
+					state.ac[p] = 0
+				elseif
+					v21 <= 0
+					and -v21 <= v18 * gdSlope.h / gdSlope.w + 400
+					and state.ad[p] >= 0
+					and state.ad[p] <= 360
+				then
+					state.ab[p] -= v21
+					state.ad[p] = 0
+					state.axzimen[p] = 1
+				end
+			elseif v15 < gdSlope.y + gdSlope.h then
+				if gdSlope.y < v17 and v17 - gdSlope.y <= 1800 and state.ad[p] >= 0 then
+					state.ab[p] -= v17 - gdSlope.y
+					state.ad[p] = 0
+					state.axzimen[p] = 1
+				else
+					local v20
+
+					if gdSlope.rot == 2 then
+						v20 = v14
+					else
+						v20 = v16
+					end
+
+					if v15 < surfaceAt(gdSlope, v20) and gdSlope.y + 1800 < v17 then
+						if (v14 + v16) / 2 < gdSlope.x + gdSlope.w / 2 then
+							state.aa[p] -= v16 - gdSlope.x
+							state.amuki[p] = 0
+						else
+							state.aa[p] += gdSlope.x + gdSlope.w - v14
+							state.amuki[p] = 1
+						end
+
+						state.aacta[p] = 0
+					end
+				end
+			end
+		end
+	end
+
+	local v14 = {
+		[7] = true,
+		[9] = true,
+		[10] = true,
+		[110] = true,
+		[114] = true,
+		[117] = true,
+		[140] = true,
+		[141] = true,
+		[800] = true
+	}
+	result.NOT_SOLID = v14
+	local function deep(p, p2, p3, p4, p5, p6, p7, p8): boolean -- 2 equivalent calls inferred from this helper
+		return math.min(p3, p7) - math.max(p, p5) > 400 and math.min(p4, p8) - math.max(p2, p6) > 400
+	end
+
+	local function waveCrashed(): boolean
+		local v15 = state.ma + state.fx
+		local v16 = state.mb + state.fy
+		local v17 = v15 + state.mnobia
+		local v18 = v16 + state.mnobib
+
+		if state.mc < 100 then
+			result.crash = "stopped"
+			return true
+		end
+
+		for i = 0, 640 do
+			local v19 = state.ttype[i]
+			local v20 = state.ta[i]
+
+			if not v19 or not (v19 < 1000) or v14[v19] or not v20 then
+				continue
+			end
+
+			if not (v20 > -100000) then
+				continue
+			end
+
+			local v21 = state.tb[i]
+
+			if deep(v15, v16, v17, v18, v20, v21, v20 + 2900, v21 + 2900) then -- inferred equivalent call
+				result.crash = "block " .. v19
+				return true
+			end
+		end
+
+		for i = 0, 40 do
+			local v19 = state.stype[i]
+
+			if
+				(v19 == 1 or v19 == 2)
+				and state.sa[i]
+				and state.sa[i] > -100000
+				and deep( -- inferred equivalent call
+					v15,
+					v16,
+					v17,
+					v18,
+					state.sa[i],
+					state.sb[i],
+					state.sa[i] + state.sc[i],
+					state.sb[i] + state.sd[i]
+				)
+			then
+				return true
+			end
+		end
+
+		return false
+	end
+
+	local function pushOutSideways()
+		local function check(p, p2, p3, p4)
+			local v15 = state.ma + state.fx
+			local v16 = state.mb + state.fy
+			local v17 = v15 + state.mnobia
+			local v18 = v16 + state.mnobib
+			local v19 = math.min(v17, p3) - math.max(v15, p)
+			local v20 = math.min(v18, p4) - math.max(v16, p2)
+
+			if v19 > 0 and v20 > 300 and v19 < v20 then
+				if v15 + state.mnobia / 2 < (p + p3) / 2 then
+					state.ma -= v19
+				else
+					state.ma += v19
+				end
+
+				state.mc = 0
+			end
+		end
+
+		for i = 0, 640 do
+			local v15 = state.ttype[i]
+			local v16 = state.ta[i]
+
+			if not v15 or not (v15 < 1000) or v14[v15] or not v16 then
+				continue
+			end
+
+			if not (v16 > -100000) then
+				continue
+			end
+
+			check(v16, state.tb[i], v16 + 3000, state.tb[i] + 3000)
+		end
+
+		for i = 0, 40 do
+			local v15 = state.stype[i]
+
+			if (v15 == 1 or v15 == 2) and state.sa[i] and state.sa[i] > -100000 then
+				check(state.sa[i], state.sb[i], state.sa[i] + state.sc[i], state.sb[i] + state.sd[i])
+			end
+		end
+	end
+
+	local function touchPortals()
+		local v15 = (state.ma + state.fx) / 100
+		local v16 = (state.mb + state.fy) / 100
+		local v17 = v15 + state.mnobia / 100
+		local v18 = v16 + state.mnobib / 100
+
+		for _, v19 in ipairs(state.gdPortals or {}) do
+			local inside
+
+			if v19.x + 4 < v17 and v15 < v19.x + 25 and v19.y + 2 < v18 then
+				inside = v16 < v19.y + 58 - 2
+			else
+				inside = false
+			end
+
+			if inside and not v19.inside then
+				if v19.mode == "jetpack" then
+					result.setState("jetpack", state.gdMini)
+				elseif v19.mode == "wave" then
+					result.setState("wave", state.gdMini)
+				elseif v19.mode == "mini" then
+					result.setState(state.gdMode, true)
+				else
+					result.setState(nil, false)
+				end
+
+				v19.flash = 8
+			end
+
+			v19.inside = inside
+
+			if v19.flash and v19.flash > 0 then
+				v19.flash -= 1
+			end
+		end
+	end
+
+	function result.endFrame()
+		if not active() then -- inferred equivalent call
+			v11 = false
+			return
+		end
+
+		local v15 = slopeCollide()
+
+		if state.gdMini and state.gdMode ~= "wave" then
+			pushOutSideways()
+		end
+
+		v12 = state.mzimen == 1
+
+		if state.gdMode == "wave" and (v15 or waveCrashed()) then
+			state.mhp = 0
+			return
+		end
+
+		touchPortals()
+
+		if state.gdMode == "wave" then
+			local v16 = {
+				(state.ma + state.fx + state.mnobia / 2) / 100,
+				(state.mb + state.fy + state.mnobib / 2) / 100
+			}
+			table.insert(v10, v16)
+
+			if #v10 > 50 then
+				table.remove(v10, 1)
+			end
+		end
+	end
+
+	function result.drawWorld()
+		if not state.customStage then
+			return
+		end
+
+		state.mirror = 0
+		local theme = state.customStage and state.customStage.theme or 1
+
+		for _, v15 in ipairs(state.gdSlopes or {}) do
+			local v16 = math.floor(v15.px - state.fx / 100)
+			local v17 = math.floor(v15.py - state.fy / 100)
+
+			if -v15.w / 100 - 2 < v16 and v16 < state.viewRight + 2 then
+				state.drawimage(result.slopePic(v15.shape, v15.rot, theme, v15.tile), v16, v17)
+			end
+		end
+
+		for _, v15 in ipairs(state.gdPortals or {}) do
+			local v16 = math.floor(v15.x - state.fx / 100)
+			local v17 = math.floor(v15.y - state.fy / 100)
+
+			if not (v16 > -32 and v16 < state.viewRight + 2) then
+				continue
+			end
+
+			state.drawimage(result.portalPic(v15.mode), v16, v17)
+
+			if not (v15.flash and v15.flash > 0) then
+				continue
+			end
+
+			state.setc1()
+			state.drawrect(v16 + 1, v17 + 2, 18, 54)
+		end
+	end
+
+	function state.DrawGdBehind()
+		if not state.customStage or not state.gdMode or state.mtype ~= 0 then
+			return
+		end
+
+		local mirror = state.mirror
+		state.mirror = 0
+		local v15 = math.floor(state.ma / 100)
+		local v16 = math.floor(state.mb / 100)
+
+		if state.gdMode == "jetpack" then
+			local v17 = state.mmuki == 0
+			local gdMini = state.gdMini
+			local v18 = "tank" .. (gdMini and "m" or "") .. (v17 and "l" or "r")
+			local v19
+
+			if v6[v18] then
+				v19 = v6[v18]
+			else
+				v19 = fromArt(v3, v5, v17) -- inferred equivalent call
+
+				if gdMini then
+					v19 = state.SmallGraph(v19, result.MINI_SCALE)
+				end
+
+				v6[v18] = v19
+			end
+
+			local v20 = math.floor(state.mnobia / 100)
+			local v21
+
+			if v17 then
+				v21 = v15 + v20 - (gdMini and 2 or 3)
+			else
+				v21 = v15 - v19.w + (gdMini and 2 or 3)
+			end
+
+			local v22 = v16 + (gdMini and 4 or 8)
+			state.drawimage(v19, v21, v22)
+
+			if jumpHeld() then -- inferred equivalent call
+				local v23 = jetPic(os.clock() % 0.13 < 0.065 and "flame1" or "flame2", gdMini, v17)
+				state.drawimage(v23, v21 + math.floor((v19.w - v23.w) / 2), v22 + v19.h - 1)
+			end
+		elseif state.gdMode == "wave" and #v10 >= 2 then
+			local v17 = state.fx / 100
+			local v18 = state.fy / 100
+			local v19 = state.gdMini and 1 or 2
+
+			for i = 1, 2 do
+				if i == 1 then
+					state.setc0()
+				else
+					state.setc1()
+				end
+
+				local v20
+
+				if i == 1 then
+					v20 = v19
+				else
+					v20 = v19 - 1
+				end
+
+				for j = 2, #v10 do
+					local v21 = v10[j - 1]
+					local v22 = v10[j]
+
+					for k = -v20, v20 do
+						state.drawline(
+							math.floor(v21[1] - v17),
+							math.floor(v21[2] - v18) + k,
+							math.floor(v22[1] - v17),
+							math.floor(v22[2] - v18) + k
+						)
+					end
+				end
+			end
+		end
+
+		state.mirror = mirror
+	end
+
+	function state.DrawGdPlayer()
+		local mirror = state.mirror
+		state.mirror = 0
+		local v15 = state.gdMini and 12 or 18
+		local v16 = state.mb + state.mnobib / 2
+		local v17 = not v13 and 0 or v16 - v13
+		v13 = v16
+		local v18 = math.atan(state.gdMini and 2 or 1)
+		local v19
+
+		if v17 < -50 then
+			v19 = -v18
+		else
+			v19 = not (v17 > 50) and 0 or v18
+		end
+
+		local v20 = dartPic(v19, v15)
+		local v21 = math.floor((state.ma + state.mnobia / 2) / 100 - v15 / 2)
+		local v22 = math.floor(v16 / 100 - v15 / 2)
+		state.drawimage(v20, v21, v22)
+		state.mirror = mirror
+	end
+
+	return result
+end
+=== END game.ReplicatedStorage.SyobonAction.GDModes ===

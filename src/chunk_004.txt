@@ -1,0 +1,1777 @@
+=== DecompiledScripts chunk 4 (single large script) ===
+=== script: game.ReplicatedStorage.SyobonAction.Drawing ===
+=== total bytes: 55425 ===
+
+
+=== BEGIN game.ReplicatedStorage.SyobonAction.Drawing ===
+-- game.ReplicatedStorage.SyobonAction.Drawing
+-- class: ModuleScript
+-- method: local
+-- decompiled: 2026-12-21 23:46:06 UTC
+-- ------------------------------------------------------------
+-- Rosemary: Decompiled in 0.4s
+
+local function nonzero(p): boolean
+	return p ~= 0 and p ~= nil
+end
+
+local function trunc(p) -- 3 equivalent calls inferred from this helper
+	if p < 0 then
+		return (math.ceil(p))
+	end
+
+	return (math.floor(p))
+end
+
+local function idiv(p, p2) -- 303 equivalent calls inferred from this helper
+	return trunc(p / p2) -- inferred equivalent call
+end
+
+local function cmod(p, p2)
+	return p - idiv(p, p2) * p2 -- inferred equivalent call
+end
+
+local v = {
+	__index = function(): number
+		return 0
+	end
+}
+
+local function zeroArray(p) -- 1 equivalent call inferred from this helper
+	return (setmetatable(p, v))
+end
+
+local function zeroRows(p, options)
+	local result = options or {}
+
+	for i = 0, p - 1 do
+		result[i] = result[i] or zeroArray({}) -- inferred equivalent call
+	end
+
+	return result
+end
+
+return function(state)
+	function state.DrawTitleBackdrop()
+		state.setcolor(160, 180, 250)
+		state.FillScreen()
+		state.DrawCenteredString(63, "SYOBON ACTION", state.GetColor(0, 0, 0), 20, 3)
+		state.DrawCenteredString(60, "SYOBON ACTION", state.GetColor(244, 153, 0), 20, 3)
+		state.drawimage(state.grap[0][4], 360, 278)
+		state.drawimage(state.grap[1][4], 180, 336)
+		state.drawCat(state.grap[0][0], 60, 330)
+
+		state.t = 0
+
+		while state.t <= math.floor((state.viewRight - 1) / 29) do
+			state.drawimage(state.grap[5][1], 29 * state.t, 365)
+			state.drawimage(state.grap[6][1], 29 * state.t, 394)
+			state.t += 1
+		end
+	end
+
+	function state.rpaint()
+		local v2 = state.viewRight * 100
+		state.setcolor(0, 0, 0)
+
+		if state.stagecolor == 1 then
+			state.setcolor(160, 180, 250)
+		end
+
+		if state.stagecolor == 2 then
+			state.setcolor(10, 10, 10)
+		end
+
+		if state.stagecolor == 3 then
+			state.setcolor(160, 180, 250)
+		end
+
+		if state.stagecolor == 4 then
+			state.setcolor(10, 10, 10)
+		end
+
+		if state.stagecolor == 5 then
+			state.setcolor(160, 180, 250)
+			state.mrzimen = 1
+		else
+			state.mrzimen = 0
+		end
+
+		state.FillScreen()
+
+		if state.mainZ == 1 and state.zxon >= 1 then
+			state.t = 0
+
+			while state.t < 41 do
+				state.xx[0] = state.na[state.t] - state.fx
+				state.xx[1] = state.nb[state.t] - state.fy
+				state.xx[2] = state.ne[state.ntype[state.t]] * 100
+				state.xx[3] = state.nf[state.ntype[state.t]] * 100
+				state.xx[2] = 16000
+				state.xx[3] = 16000
+
+				if
+					state.xx[0] + state.xx[2] >= -10
+					and state.xx[0] <= v2
+					and state.xx[1] + state.xx[3] >= -10
+					and state.xx[3] <= state.fymax
+				then
+					if state.ntype[state.t] ~= 3 then
+						if (state.ntype[state.t] == 1 or state.ntype[state.t] == 2) and state.stagecolor == 5 then
+							state.drawimage(
+								state.grap[state.ntype[state.t] + 30][4],
+								idiv(state.xx[0], 100), -- inferred equivalent call
+								idiv(state.xx[1], 100) -- inferred equivalent call
+							)
+						else
+							state.drawimage(
+								state.grap[state.ntype[state.t]][4],
+								idiv(state.xx[0], 100), -- inferred equivalent call
+								idiv(state.xx[1], 100) -- inferred equivalent call
+							)
+						end
+					end
+
+					if state.ntype[state.t] == 3 then
+						state.drawimage(
+							state.grap[state.ntype[state.t]][4],
+							idiv(state.xx[0], 100) - 5, -- inferred equivalent call
+							idiv(state.xx[1], 100) -- inferred equivalent call
+						)
+					end
+
+					if state.ntype[state.t] == 100 then
+						state.DrawFormatString(
+							idiv(state.xx[0], 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.xx[1], 100) + state.fmb, -- inferred equivalent call
+							state.GetColor(255, 255, 255),
+							"51"
+						)
+					end
+
+					if state.ntype[state.t] == 101 then
+						state.DrawFormatString(
+							idiv(state.xx[0], 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.xx[1], 100) + state.fmb, -- inferred equivalent call
+							state.GetColor(255, 255, 255),
+							"Game cleared!"
+						)
+					end
+
+					if state.ntype[state.t] == 102 then
+						state.DrawFormatString(
+							idiv(state.xx[0], 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.xx[1], 100) + state.fmb, -- inferred equivalent call
+							state.GetColor(255, 255, 255),
+							"Thanks for playing!"
+						)
+					end
+				end
+
+				state.t += 1
+			end
+
+			state.t = 0
+
+			while state.t < 201 do
+				state.xx[0] = state.ea[state.t] - state.fx
+				state.xx[1] = state.eb[state.t] - state.fy
+				local xx = state.xx
+				xx[2] = idiv(state.enobia[state.t], 100) -- inferred equivalent call
+				local xx2 = state.xx
+				xx2[3] = idiv(state.enobib[state.t], 100) -- inferred equivalent call
+
+				if
+					state.xx[0] + state.xx[2] * 100 >= -10
+					and state.xx[1] <= state.fxmax
+					and state.xx[1] + state.xx[3] * 100 >= -8010
+					and state.xx[3] <= state.fymax
+				then
+					if state.egtype[state.t] == 0 then
+						state.drawimage(state.grap[0][2], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.egtype[state.t] == 1 then
+						if state.stagecolor == 1 or state.stagecolor == 3 or state.stagecolor == 5 then
+							state.setcolor(144, 96, 48)
+						end
+
+						if state.stagecolor == 2 then
+							state.setcolor(0, 120, 160)
+						end
+
+						if state.stagecolor == 4 then
+							state.setcolor(192, 192, 192)
+						end
+
+						state.fillarc(idiv(state.xx[0], 100), idiv(state.xx[1], 100), 7, 7) -- inferred equivalent call
+						state.setcolor(0, 0, 0)
+						state.drawarc(idiv(state.xx[0], 100), idiv(state.xx[1], 100), 7, 7) -- inferred equivalent call
+					end
+
+					if state.egtype[state.t] == 2 or state.egtype[state.t] == 3 then
+						if state.egtype[state.t] == 3 then
+							state.mirror = 1
+						end
+
+						state.drawimage(state.grap[0][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						state.mirror = 0
+					end
+
+					if state.egtype[state.t] == 4 then
+						state.setc1()
+						state.fillrect(idiv(state.xx[0], 100) + 10, idiv(state.xx[1], 100), 10, state.xx[3]) -- inferred equivalent call
+						state.setc0()
+						state.drawrect(idiv(state.xx[0], 100) + 10, idiv(state.xx[1], 100), 10, state.xx[3]) -- inferred equivalent call
+						state.setcolor(250, 250, 0)
+						state.fillarc(idiv(state.xx[0], 100) + 15 - 1, idiv(state.xx[1], 100), 10, 10) -- inferred equivalent call
+						state.setc0()
+						state.drawarc(idiv(state.xx[0], 100) + 15 - 1, idiv(state.xx[1], 100), 10, 10) -- inferred equivalent call
+					end
+				end
+
+				state.t += 1
+			end
+
+			state.t = 0
+
+			while state.t < 21 do
+				state.xx[0] = state.sra[state.t] - state.fx
+				state.xx[1] = state.srb[state.t] - state.fy
+
+				if
+					state.xx[0] + state.src[state.t] >= -10
+					and state.xx[1] <= state.fxmax + 12100
+					and idiv(state.src[state.t], 100) >= 1 -- inferred equivalent call
+				then
+					state.xx[2] = 14
+
+					if state.srsp[state.t] == 1 then
+						state.xx[2] = 12
+					end
+
+					if state.srsp[state.t] <= 9 or state.srsp[state.t] >= 20 then
+						state.setcolor(220, 220, 0)
+
+						if state.srsp[state.t] == 2 or state.srsp[state.t] == 3 then
+							state.setcolor(0, 220, 0)
+						end
+
+						if state.srsp[state.t] == 21 then
+							state.setcolor(180, 180, 180)
+						end
+
+						state.fillrect(
+							idiv(state.sra[state.t] - state.fx, 100), -- inferred equivalent call
+							idiv(state.srb[state.t] - state.fy, 100), -- inferred equivalent call
+							idiv(state.src[state.t], 100), -- inferred equivalent call
+							state.xx[2]
+						)
+						state.setcolor(180, 180, 0)
+
+						if state.srsp[state.t] == 2 or state.srsp[state.t] == 3 then
+							state.setcolor(0, 180, 0)
+						end
+
+						if state.srsp[state.t] == 21 then
+							state.setcolor(150, 150, 150)
+						end
+
+						state.drawrect(
+							idiv(state.sra[state.t] - state.fx, 100), -- inferred equivalent call
+							idiv(state.srb[state.t] - state.fy, 100), -- inferred equivalent call
+							idiv(state.src[state.t], 100), -- inferred equivalent call
+							state.xx[2]
+						)
+					elseif state.srsp[state.t] <= 14 and state.src[state.t] >= 5000 then
+						state.setcolor(0, 200, 0)
+						state.fillrect(
+							idiv(state.sra[state.t] - state.fx, 100), -- inferred equivalent call
+							idiv(state.srb[state.t] - state.fy, 100), -- inferred equivalent call
+							idiv(state.src[state.t], 100), -- inferred equivalent call
+							30
+						)
+						state.setcolor(0, 160, 0)
+						state.drawrect(
+							idiv(state.sra[state.t] - state.fx, 100), -- inferred equivalent call
+							idiv(state.srb[state.t] - state.fy, 100), -- inferred equivalent call
+							idiv(state.src[state.t], 100), -- inferred equivalent call
+							30
+						)
+						state.setcolor(180, 120, 60)
+						state.fillrect(
+							idiv(state.sra[state.t] - state.fx, 100) + 20, -- inferred equivalent call
+							idiv(state.srb[state.t] - state.fy, 100) + 30, -- inferred equivalent call
+							idiv(state.src[state.t], 100) - 40, -- inferred equivalent call
+							480
+						)
+						state.setcolor(100, 80, 20)
+						state.drawrect(
+							idiv(state.sra[state.t] - state.fx, 100) + 20, -- inferred equivalent call
+							idiv(state.srb[state.t] - state.fy, 100) + 30, -- inferred equivalent call
+							idiv(state.src[state.t], 100) - 40, -- inferred equivalent call
+							480
+						)
+					end
+
+					if state.srsp[state.t] == 15 then
+						state.t2 = 0
+
+						while state.t2 <= 2 do
+							state.xx[6] = 1
+							state.drawimage(
+								state.grap[state.xx[6]][1],
+								idiv(state.sra[state.t] - state.fx, 100) + state.t2 * 29, -- inferred equivalent call
+								idiv(state.srb[state.t] - state.fy, 100) -- inferred equivalent call
+							)
+							state.t2 += 1
+						end
+					end
+				end
+
+				state.t += 1
+			end
+
+			if state.DrawOrbs then
+				state.DrawOrbs()
+			end
+
+			if state.DrawGdBehind then
+				state.DrawGdBehind()
+			end
+
+			state.setcolor(0, 0, 255)
+
+			if state.mactp >= 2000 then
+				state.mactp -= 2000
+
+				if state.mact == 0 then
+					state.mact = 1
+				else
+					state.mact = 0
+				end
+			end
+
+			if state.mmuki == 0 then
+				state.mirror = 1
+			end
+
+			if state.gdMode == "wave" and state.mtype ~= 200 and state.mtype ~= 1 and state.DrawGdPlayer then
+				state.DrawGdPlayer()
+			elseif state.mtype == 200 or state.mtype == 1 then
+				if state.mtype == 1 then
+					state.drawCat(
+						state.grap[41][0],
+						idiv(state.ma, 100), -- inferred equivalent call
+						idiv(state.mb, 100), -- inferred equivalent call
+						nil,
+						nil,
+						nil,
+						nil,
+						nil,
+						state.gflip
+					)
+				elseif state.mtype == 200 then
+					state.drawCat(
+						state.grap[3][0],
+						idiv(state.ma, 100), -- inferred equivalent call
+						idiv(state.mb, 100), -- inferred equivalent call
+						nil,
+						nil,
+						nil,
+						nil,
+						state.gdZoom,
+						state.gflip
+					)
+				end
+			else
+				if state.mzimen == 1 then
+					if state.mact == 0 then
+						state.drawCat(
+							state.grap[0][0],
+							idiv(state.ma, 100), -- inferred equivalent call
+							idiv(state.mb, 100), -- inferred equivalent call
+							nil,
+							nil,
+							nil,
+							nil,
+							state.gdZoom,
+							state.gflip
+						)
+					end
+
+					if state.mact == 1 then
+						state.drawCat(
+							state.grap[1][0],
+							idiv(state.ma, 100), -- inferred equivalent call
+							idiv(state.mb, 100), -- inferred equivalent call
+							nil,
+							nil,
+							nil,
+							nil,
+							state.gdZoom,
+							state.gflip
+						)
+					end
+				end
+
+				if state.mzimen == 0 then
+					state.drawCat(
+						state.grap[2][0],
+						idiv(state.ma, 100), -- inferred equivalent call
+						idiv(state.mb, 100), -- inferred equivalent call
+						nil,
+						nil,
+						nil,
+						nil,
+						state.gdZoom,
+						state.gflip
+					)
+				end
+			end
+
+			state.mirror = 0
+
+			state.t = 0
+
+			while state.t < 24 do
+				state.xx[0] = state.aa[state.t] - state.fx
+				state.xx[1] = state.ab[state.t] - state.fy
+				local xx = state.xx
+				xx[2] = idiv(state.anobia[state.t], 100) -- inferred equivalent call
+				local xx2 = state.xx
+				xx2[3] = idiv(state.anobib[state.t], 100) -- inferred equivalent call
+				state.xx[14] = 3000
+				state.xx[16] = 0
+
+				if
+					state.xx[0] + state.xx[2] * 100 >= -10 - state.xx[14]
+					and state.xx[1] <= state.fxmax + state.xx[14]
+					and state.xx[1] + state.xx[3] * 100 >= -10
+					and state.xx[3] <= state.fymax
+				then
+					if state.amuki[state.t] == 1 then
+						state.mirror = 1
+					end
+
+					if state.atype[state.t] == 3 and state.axtype[state.t] == 1 then
+						state.DrawVertTurnGraph(
+							idiv(state.xx[0], 100) + 13, -- inferred equivalent call
+							idiv(state.xx[1], 100) + 15, -- inferred equivalent call
+							state.grap[state.atype[state.t]][3]
+						)
+						state.xx[16] = 1
+					end
+
+					if
+						state.atype[state.t] == 3
+						and (state.axtype[state.t] == 2 or state.axtype[state.t] == 3)
+						and state.RotateGraph
+					then
+						state.mirror = 0
+						state.drawimage(
+							state.RotateGraph(state.grap[3][3], state.axtype[state.t] == 2 and 1 or 3),
+							idiv(state.xx[0], 100), -- inferred equivalent call
+							idiv(state.xx[1], 100) -- inferred equivalent call
+						)
+						state.xx[16] = 1
+					end
+
+					if state.atype[state.t] == 9 and state.ad[state.t] >= 1 then
+						state.DrawVertTurnGraph(
+							idiv(state.xx[0], 100) + 13, -- inferred equivalent call
+							idiv(state.xx[1], 100) + 15, -- inferred equivalent call
+							state.grap[state.atype[state.t]][3]
+						)
+						state.xx[16] = 1
+					end
+
+					if state.atype[state.t] >= 100 and state.amuki[state.t] == 1 then
+						state.mirror = 0
+					end
+
+					if state.customStage and state.aLook and state.aLook[state.t] and state.atype[state.t] == 0 then
+						state.xx[16] = 1
+					end
+
+					if
+						state.atype[state.t] < 200
+						and state.xx[16] == 0
+						and state.atype[state.t] ~= 6
+						and state.atype[state.t] ~= 79
+						and state.atype[state.t] ~= 86
+						and state.atype[state.t] ~= 30
+						and (state.atype[state.t] ~= 80 and state.atype[state.t] ~= 81 or state.axtype[state.t] ~= 1)
+					then
+						state.drawimage(
+							state.grap[state.atype[state.t]][3],
+							idiv(state.xx[0], 100), -- inferred equivalent call
+							idiv(state.xx[1], 100) -- inferred equivalent call
+						)
+					end
+
+					if state.atype[state.t] == 6 then
+						if
+							state.atm[state.t] >= 10 and state.atm[state.t] <= 19
+							or state.atm[state.t] >= 100 and state.atm[state.t] <= 119
+							or state.atm[state.t] >= 200
+						then
+							state.drawimage(state.grap[150][3], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						else
+							state.drawimage(state.grap[6][3], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+					end
+
+					if state.atype[state.t] == 30 then
+						if state.axtype[state.t] == 0 then
+							state.drawimage(state.grap[30][3], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+
+						if state.axtype[state.t] == 1 then
+							state.drawimage(state.grap[155][3], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+					end
+
+					if state.atype[state.t] == 81 and state.axtype[state.t] == 1 then
+						state.drawimage(state.grap[130][3], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.atype[state.t] == 79 then
+						state.setcolor(250, 250, 0)
+						state.fillrect(idiv(state.xx[0], 100), idiv(state.xx[1], 100), state.xx[2], state.xx[3]) -- inferred equivalent call
+						state.setc0()
+						state.drawrect(idiv(state.xx[0], 100), idiv(state.xx[1], 100), state.xx[2], state.xx[3]) -- inferred equivalent call
+					end
+
+					if state.atype[state.t] == 82 then
+						if state.axtype[state.t] == 0 then
+							state.xx[9] = 0
+
+							if state.stagecolor == 2 then
+								state.xx[9] = 30
+							end
+
+							if state.stagecolor == 4 then
+								state.xx[9] = 60
+							end
+
+							if state.stagecolor == 5 then
+								state.xx[9] = 90
+							end
+
+							state.xx[6] = 5 + state.xx[9]
+							state.drawimage(state.grap[state.xx[6]][1], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+
+						if state.axtype[state.t] == 1 then
+							state.xx[9] = 0
+
+							if state.stagecolor == 2 then
+								state.xx[9] = 30
+							end
+
+							if state.stagecolor == 4 then
+								state.xx[9] = 60
+							end
+
+							if state.stagecolor == 5 then
+								state.xx[9] = 90
+							end
+
+							state.xx[6] = 4 + state.xx[9]
+							state.drawimage(state.grap[state.xx[6]][1], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+
+						if state.axtype[state.t] == 2 then
+							state.drawimage(state.grap[1][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+					end
+
+					if state.atype[state.t] == 83 then
+						if state.axtype[state.t] == 0 then
+							state.xx[9] = 0
+
+							if state.stagecolor == 2 then
+								state.xx[9] = 30
+							end
+
+							if state.stagecolor == 4 then
+								state.xx[9] = 60
+							end
+
+							if state.stagecolor == 5 then
+								state.xx[9] = 90
+							end
+
+							state.xx[6] = 5 + state.xx[9]
+							state.drawimage(
+								state.grap[state.xx[6]][1],
+								idiv(state.xx[0], 100) + 10, -- inferred equivalent call
+								idiv(state.xx[1], 100) + 9 -- inferred equivalent call
+							)
+						end
+
+						if state.axtype[state.t] == 1 then
+							state.xx[9] = 0
+
+							if state.stagecolor == 2 then
+								state.xx[9] = 30
+							end
+
+							if state.stagecolor == 4 then
+								state.xx[9] = 60
+							end
+
+							if state.stagecolor == 5 then
+								state.xx[9] = 90
+							end
+
+							state.xx[6] = 4 + state.xx[9]
+							state.drawimage(
+								state.grap[state.xx[6]][1],
+								idiv(state.xx[0], 100) + 10, -- inferred equivalent call
+								idiv(state.xx[1], 100) + 9 -- inferred equivalent call
+							)
+						end
+					end
+
+					if state.atype[state.t] == 85 then
+						state.setc1()
+						state.fillrect(idiv(state.xx[0], 100) + 10, idiv(state.xx[1], 100), 10, state.xx[3]) -- inferred equivalent call
+						state.setc0()
+						state.drawrect(idiv(state.xx[0], 100) + 10, idiv(state.xx[1], 100), 10, state.xx[3]) -- inferred equivalent call
+						state.setcolor(0, 250, 200)
+						state.fillarc(idiv(state.xx[0], 100) + 15 - 1, idiv(state.xx[1], 100), 10, 10) -- inferred equivalent call
+						state.setc0()
+						state.drawarc(idiv(state.xx[0], 100) + 15 - 1, idiv(state.xx[1], 100), 10, 10) -- inferred equivalent call
+					end
+
+					if state.atype[state.t] == 86 then
+						if
+							state.ma >= state.aa[state.t] - state.fx - state.mnobia - 4000
+							and state.ma <= state.aa[state.t] - state.fx + state.anobia[state.t] + 4000
+						then
+							state.drawimage(state.grap[152][3], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						else
+							state.drawimage(state.grap[86][3], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+					end
+
+					if state.atype[state.t] == 200 then
+						state.drawimage(state.grap[0][3], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					state.mirror = 0
+				end
+
+				state.t += 1
+			end
+
+			state.t = 0
+
+			while state.t < 641 do
+				state.xx[0] = state.ta[state.t] - state.fx
+				state.xx[1] = state.tb[state.t] - state.fy
+				state.xx[2] = 32
+				state.xx[3] = state.xx[2]
+
+				if state.xx[0] + state.xx[2] * 100 >= -10 and state.xx[1] <= state.fxmax then
+					state.xx[9] = 0
+
+					if state.stagecolor == 2 then
+						state.xx[9] = 30
+					end
+
+					if state.stagecolor == 4 then
+						state.xx[9] = 60
+					end
+
+					if state.stagecolor == 5 then
+						state.xx[9] = 90
+					end
+
+					local v3 = state.customStage and state.tLook and state.tLook[state.t]
+
+					if state.ttype[state.t] < 100 and (not v3 or v3.ttype ~= state.ttype[state.t]) then
+						state.xx[6] = state.ttype[state.t] + state.xx[9]
+						state.drawimage(state.grap[state.xx[6]][1], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.txtype[state.t] ~= 10 then
+						if
+							state.ttype[state.t] == 100
+							or state.ttype[state.t] == 101
+							or state.ttype[state.t] == 102
+							or state.ttype[state.t] == 103
+							or state.ttype[state.t] == 104 and state.txtype[state.t] == 1
+							or state.ttype[state.t] == 114 and state.txtype[state.t] == 1
+							or state.ttype[state.t] == 116
+						then
+							state.xx[6] = 2 + state.xx[9]
+							state.drawimage(state.grap[state.xx[6]][1], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+
+						if
+							state.ttype[state.t] == 112
+							or state.ttype[state.t] == 104 and state.txtype[state.t] == 0
+							or state.ttype[state.t] == 115 and state.txtype[state.t] == 1
+						then
+							state.xx[6] = 1 + state.xx[9]
+							state.drawimage(state.grap[state.xx[6]][1], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+
+						if
+							state.ttype[state.t] == 111
+							or state.ttype[state.t] == 113
+							or state.ttype[state.t] == 115 and state.txtype[state.t] == 0
+							or state.ttype[state.t] == 124
+						then
+							state.xx[6] = 3 + state.xx[9]
+							state.drawimage(state.grap[state.xx[6]][1], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+						end
+					end
+
+					if state.ttype[state.t] == 117 and state.txtype[state.t] == 1 then
+						state.drawimage(state.grap[4][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 117 and state.txtype[state.t] >= 3 then
+						state.drawimage(state.grap[3][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 115 and state.txtype[state.t] == 3 then
+						state.xx[6] = 1 + state.xx[9]
+						state.drawimage(state.grap[state.xx[6]][1], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 120 and state.txtype[state.t] ~= 1 then
+						state.drawimage(state.grap[16][1], idiv(state.xx[0], 100) + 3, idiv(state.xx[1], 100) + 2) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 130 then
+						state.drawimage(state.grap[10][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 131 then
+						state.drawimage(state.grap[11][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 140 then
+						state.drawimage(state.grap[12][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 141 then
+						state.drawimage(state.grap[13][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 142 then
+						state.drawimage(state.grap[14][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 300 or state.ttype[state.t] == 301 then
+						state.drawimage(state.grap[1][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 400 then
+						state.drawimage(state.grap[2][5], idiv(state.xx[0], 100), idiv(state.xx[1], 100)) -- inferred equivalent call
+					end
+
+					if state.ttype[state.t] == 800 then
+						state.drawimage(state.grap[0][2], idiv(state.xx[0], 100) + 2, idiv(state.xx[1], 100) + 1) -- inferred equivalent call
+					end
+				end
+
+				state.t += 1
+			end
+
+			if state.DrawCustomHazards then
+				state.DrawCustomHazards()
+			end
+
+			state.t = 0
+
+			while state.t < 31 do
+				if
+					state.sa[state.t] - state.fx + state.sc[state.t] >= -10
+					and state.sa[state.t] - state.fx <= v2 + 1100
+				then
+					if state.stype[state.t] == 0 then
+						state.setcolor(40, 200, 40)
+						state.fillrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+						state.drawrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+					end
+
+					if state.stype[state.t] == 1 then
+						state.setcolor(0, 230, 0)
+						state.fillrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+						state.setc0()
+						state.drawrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+					end
+
+					if state.stype[state.t] == 2 then
+						state.setcolor(0, 230, 0)
+						state.fillrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 1, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+						state.setc0()
+						state.drawline(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb, -- inferred equivalent call
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+						state.drawline(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb, -- inferred equivalent call
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+					end
+
+					if state.stype[state.t] == 5 then
+						state.setcolor(0, 230, 0)
+						state.fillrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 1, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+						state.setc0()
+						state.drawline(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb, -- inferred equivalent call
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb -- inferred equivalent call
+						)
+						state.drawline(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + idiv(state.sd[state.t], 100), -- inferred equivalent call
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+					end
+
+					if state.stype[state.t] == 51 then
+						if state.sxtype[state.t] == 0 then
+							state.t3 = 0
+
+							while state.t3 <= idiv(state.sc[state.t], 3000) do -- inferred equivalent call
+								state.drawimage(
+									state.grap[1][1],
+									idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+									idiv(state.sb[state.t] - state.fy, 100) + state.fmb -- inferred equivalent call
+								)
+								state.t3 += 1
+							end
+						end
+
+						if state.sxtype[state.t] == 1 or state.sxtype[state.t] == 2 then
+							state.t3 = 0
+
+							while state.t3 <= idiv(state.sc[state.t], 3000) do -- inferred equivalent call
+								state.drawimage(
+									state.grap[31][1],
+									idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+									idiv(state.sb[state.t] - state.fy, 100) + state.fmb -- inferred equivalent call
+								)
+								state.t3 += 1
+							end
+						end
+
+						if state.sxtype[state.t] == 3 or state.sxtype[state.t] == 4 then
+							state.t3 = 0
+
+							while state.t3 <= idiv(state.sc[state.t], 3000) do -- inferred equivalent call
+								state.t2 = 0
+
+								while state.t2 <= idiv(state.sd[state.t], 3000) do -- inferred equivalent call
+									state.drawimage(
+										state.grap[65][1],
+										idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+										idiv(state.sb[state.t] - state.fy, 100) + 29 * state.t2 + state.fmb -- inferred equivalent call
+									)
+									state.t2 += 1
+								end
+
+								state.t3 += 1
+							end
+						end
+
+						if state.sxtype[state.t] == 10 then
+							state.t3 = 0
+
+							while state.t3 <= idiv(state.sc[state.t], 3000) do -- inferred equivalent call
+								state.drawimage(
+									state.grap[65][1],
+									idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+									idiv(state.sb[state.t] - state.fy, 100) + state.fmb -- inferred equivalent call
+								)
+								state.t3 += 1
+							end
+						end
+					end
+
+					if state.stype[state.t] == 52 then
+						state.xx[29] = 0
+
+						if state.stagecolor == 2 then
+							state.xx[29] = 30
+						end
+
+						if state.stagecolor == 4 then
+							state.xx[29] = 60
+						end
+
+						if state.stagecolor == 5 then
+							state.xx[29] = 90
+						end
+
+						state.t3 = 0
+
+						while state.t3 <= idiv(state.sc[state.t], 3000) do -- inferred equivalent call
+							if state.sxtype[state.t] == 0 then
+								state.drawimage(
+									state.grap[5 + state.xx[29]][1],
+									idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+									idiv(state.sb[state.t] - state.fy, 100) + state.fmb -- inferred equivalent call
+								)
+
+								if state.stagecolor == 4 then
+									state.drawimage(
+										state.grap[5 + state.xx[29]][1],
+										idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+										idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 29 -- inferred equivalent call
+									)
+								else
+									state.drawimage(
+										state.grap[6 + state.xx[29]][1],
+										idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+										idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 29 -- inferred equivalent call
+									)
+								end
+							end
+
+							if state.sxtype[state.t] == 1 then
+								state.t2 = 0
+
+								while state.t2 <= idiv(state.sd[state.t], 3000) do -- inferred equivalent call
+									state.drawimage(
+										state.grap[1 + state.xx[29]][1],
+										idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+										idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 29 * state.t2 -- inferred equivalent call
+									)
+									state.t2 += 1
+								end
+							end
+
+							if state.sxtype[state.t] == 2 then
+								state.t2 = 0
+
+								while state.t2 <= idiv(state.sd[state.t], 3000) do -- inferred equivalent call
+									state.drawimage(
+										state.grap[5 + state.xx[29]][1],
+										idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+										idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 29 * state.t2 -- inferred equivalent call
+									)
+									state.t2 += 1
+								end
+							end
+
+							state.t3 += 1
+						end
+					end
+
+					if state.trap == 1 and state.stype[state.t] >= 100 and state.stype[state.t] <= 299 then
+						if state.stagecolor == 1 or state.stagecolor == 3 or state.stagecolor == 5 then
+							state.setc0()
+						end
+
+						if state.stagecolor == 2 or state.stagecolor == 4 then
+							state.setc1()
+						end
+
+						state.drawrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+					end
+
+					if state.stype[state.t] == 300 then
+						state.setc1()
+						state.fillrect(
+							idiv(state.sa[state.t] - state.fx, 100) + 10, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100), -- inferred equivalent call
+							10,
+							idiv(state.sd[state.t], 100) - 8 -- inferred equivalent call
+						)
+						state.setc0()
+						state.drawrect(
+							idiv(state.sa[state.t] - state.fx, 100) + 10, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100), -- inferred equivalent call
+							10,
+							idiv(state.sd[state.t], 100) - 8 -- inferred equivalent call
+						)
+						state.setcolor(250, 250, 0)
+						state.fillarc(
+							idiv(state.sa[state.t] - state.fx, 100) + 15 - 1, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100), -- inferred equivalent call
+							10,
+							10
+						)
+						state.setc0()
+						state.drawarc(
+							idiv(state.sa[state.t] - state.fx, 100) + 15 - 1, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100), -- inferred equivalent call
+							10,
+							10
+						)
+					end
+
+					if state.stype[state.t] == 500 then
+						state.drawimage(
+							state.grap[20][4],
+							idiv(state.sa[state.t] - state.fx, 100), -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) -- inferred equivalent call
+						)
+					end
+				end
+
+				state.t += 1
+			end
+
+			state.t = 0
+
+			while state.t < 31 do
+				if
+					state.sa[state.t] - state.fx + state.sc[state.t] >= -10
+					and state.sa[state.t] - state.fx <= v2 + 1100
+				then
+					if state.stype[state.t] == 40 then
+						state.setcolor(0, 230, 0)
+						state.fillrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 1, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+						state.setc0()
+						state.drawrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 1, -- inferred equivalent call
+							idiv(state.sc[state.t], 100), -- inferred equivalent call
+							idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+					end
+
+					if state.stype[state.t] == 50 then
+						state.setcolor(0, 230, 0)
+						state.fillrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 5, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 30, -- inferred equivalent call
+							50,
+							idiv(state.sd[state.t], 100) - 30 -- inferred equivalent call
+						)
+						state.setc0()
+						state.drawline(
+							idiv(state.sa[state.t] - state.fx, 100) + 5 + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 30, -- inferred equivalent call
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 5, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+						state.drawline(
+							idiv(state.sa[state.t] - state.fx, 100) + 5 + state.fmaZ + 50, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 30, -- inferred equivalent call
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 50 + 5, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + idiv(state.sd[state.t], 100) -- inferred equivalent call
+						)
+						state.setcolor(0, 230, 0)
+						state.fillrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 1, -- inferred equivalent call
+							60,
+							30
+						)
+						state.setc0()
+						state.drawrect(
+							idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ, -- inferred equivalent call
+							idiv(state.sb[state.t] - state.fy, 100) + state.fmb + 1, -- inferred equivalent call
+							60,
+							30
+						)
+					end
+
+					if state.stype[state.t] == 200 then
+						state.t3 = 0
+
+						while state.t3 <= idiv(state.sc[state.t], 3000) do -- inferred equivalent call
+							state.t2 = 0
+
+							while state.t2 <= idiv(state.sd[state.t], 3000) do -- inferred equivalent call
+								state.drawimage(
+									state.grap[65][1],
+									idiv(state.sa[state.t] - state.fx, 100) + state.fmaZ + 29 * state.t3, -- inferred equivalent call
+									idiv(state.sb[state.t] - state.fy, 100) + 29 * state.t2 + state.fmb -- inferred equivalent call
+								)
+								state.t2 += 1
+							end
+
+							state.t3 += 1
+						end
+					end
+				end
+
+				state.t += 1
+			end
+
+			state.t = 0
+
+			while state.t < 24 do
+				state.xx[0] = state.aa[state.t] - state.fx
+				state.xx[1] = state.ab[state.t] - state.fy
+				state.xx[14] = 12000
+				state.xx[16] = 0
+
+				if
+					(state.atype[state.t] == 87 or state.atype[state.t] == 88)
+					and state.xx[0] + state.xx[2] * 100 >= -10 - state.xx[14]
+					and state.xx[1] <= state.fxmax + state.xx[14]
+					and state.xx[1] + state.xx[3] * 100 >= -10
+					and state.xx[3] <= state.fymax
+				then
+					state.tt = 0
+
+					while true do
+						local tt = state.tt
+						local v3 = state.axtype[state.t]
+
+						if not (tt <= v3 - idiv(v3, 100) * 100) then -- inferred equivalent call
+							break
+						end
+
+						state.xx[26] = 18
+						state.xd[4] = state.tt * state.xx[26] * state.cos(state.atm[state.t] * state.pai / 180 / 2)
+						state.xd[5] = state.tt * state.xx[26] * state.sin(state.atm[state.t] * state.pai / 180 / 2)
+						local xx = state.xx
+						xx[24] = trunc(state.xd[4]) -- inferred equivalent call
+						local xx2 = state.xx
+						xx2[25] = trunc(state.xd[5]) -- inferred equivalent call
+						state.setcolor(230, 120, 0)
+						state.xx[23] = 8
+
+						if state.atype[state.t] == 87 then
+							state.fillarc(
+								idiv(state.xx[0], 100) + state.xx[24], -- inferred equivalent call
+								idiv(state.xx[1], 100) + state.xx[25], -- inferred equivalent call
+								state.xx[23],
+								state.xx[23]
+							)
+							state.setcolor(0, 0, 0)
+							state.drawarc(
+								idiv(state.xx[0], 100) + state.xx[24], -- inferred equivalent call
+								idiv(state.xx[1], 100) + state.xx[25], -- inferred equivalent call
+								state.xx[23],
+								state.xx[23]
+							)
+						else
+							state.fillarc(
+								idiv(state.xx[0], 100) - state.xx[24], -- inferred equivalent call
+								idiv(state.xx[1], 100) + state.xx[25], -- inferred equivalent call
+								state.xx[23],
+								state.xx[23]
+							)
+							state.setcolor(0, 0, 0)
+							state.drawarc(
+								idiv(state.xx[0], 100) - state.xx[24], -- inferred equivalent call
+								idiv(state.xx[1], 100) + state.xx[25], -- inferred equivalent call
+								state.xx[23],
+								state.xx[23]
+							)
+						end
+
+						state.tt += 1
+					end
+				end
+
+				state.t += 1
+			end
+
+			state.setc0()
+
+			if state.mmsgtm >= 1 then
+				state.mmsgtm -= 1
+				state.xs[0] = ""
+
+				if state.mmsgtype == 1 then
+					state.xs[0] = "D-delicious!!"
+				end
+
+				if state.mmsgtype == 2 then
+					state.xs[0] = "It isn't poisonous, but..."
+				end
+
+				if state.mmsgtype == 3 then
+					state.xs[0] = "I've been skewered!!"
+				end
+
+				if state.mmsgtype == 10 then
+					state.xs[0] = "I shouldn't have eaten that!!"
+				end
+
+				if state.mmsgtype == 11 then
+					state.xs[0] = "I'm on fire!!"
+				end
+
+				if state.mmsgtype == 50 then
+					state.xs[0] = "My body's... burning..."
+				end
+
+				if state.mmsgtype == 51 then
+					state.xs[0] = "Fireworks!!"
+				end
+
+				if state.mmsgtype == 52 then
+					state.xs[0] = "Well, I'm done for."
+				end
+
+				if state.mmsgtype == 53 then
+					state.xs[0] = "My legs! My legs!!"
+				end
+
+				if state.mmsgtype == 54 then
+					state.xs[0] = "Yep, that's 800 degrees Celsius!!"
+				end
+
+				if state.mmsgtype == 55 then
+					state.xs[0] = "I want to become one with the lava..."
+				end
+
+				state.setc0()
+				state.str(state.xs[0], idiv(state.ma + state.mnobia + 300, 100) - 1, idiv(state.mb, 100) - 1) -- inferred equivalent call
+				state.str(state.xs[0], idiv(state.ma + state.mnobia + 300, 100) + 1, idiv(state.mb, 100) + 1) -- inferred equivalent call
+				state.setc1()
+				state.str(state.xs[0], idiv(state.ma + state.mnobia + 300, 100), idiv(state.mb, 100)) -- inferred equivalent call
+			end
+
+			state.setc0()
+
+			state.t = 0
+
+			while state.t < 24 do
+				if state.amsgtm[state.t] >= 1 then
+					local amsgtm = state.amsgtm
+					local t = state.t
+					amsgtm[t] -= 1
+					state.xs[0] = ""
+
+					if state.amsgtype[state.t] == 1001 then
+						state.xs[0] = "Yahoo!!"
+					end
+
+					if state.amsgtype[state.t] == 1002 then
+						state.xs[0] = "Huh? Did I just win?"
+					end
+
+					if state.amsgtype[state.t] == 1003 then
+						state.xs[0] = "This is where you die!"
+					end
+
+					if state.amsgtype[state.t] == 1004 then
+						state.xs[0] = "I doubt we'll meet again."
+					end
+
+					if state.amsgtype[state.t] == 1005 then
+						state.xs[0] = "I'm the strongest!!"
+					end
+
+					if state.amsgtype[state.t] == 1006 then
+						state.xs[0] = "Come back the day before yesterday!!"
+					end
+
+					if state.amsgtype[state.t] == 1007 then
+						state.xs[0] = "A real man never retreats!!"
+					end
+
+					if state.amsgtype[state.t] == 1008 then
+						state.xs[0] = "Ha-ha!!"
+					end
+
+					if state.amsgtype[state.t] == 1011 then
+						state.xs[0] = "Yahoo!!"
+					end
+
+					if state.amsgtype[state.t] == 1012 then
+						state.xs[0] = "Huh? Did I just win?"
+					end
+
+					if state.amsgtype[state.t] == 1013 then
+						state.xs[0] = "This is where you die!"
+					end
+
+					if state.amsgtype[state.t] == 1014 then
+						state.xs[0] = "Know your place..."
+					end
+
+					if state.amsgtype[state.t] == 1015 then
+						state.xs[0] = "Let your guard down and you're dead."
+					end
+
+					if state.amsgtype[state.t] == 1016 then
+						state.xs[0] = "What a fool."
+					end
+
+					if state.amsgtype[state.t] == 1017 then
+						state.xs[0] = "You scum!!"
+					end
+
+					if state.amsgtype[state.t] == 1018 then
+						state.xs[0] = "Reckless..."
+					end
+
+					if state.amsgtype[state.t] == 1021 then
+						state.xs[0] = "Yahoo!!"
+					end
+
+					if state.amsgtype[state.t] == 1022 then
+						state.xs[0] = "Huh? Did I just win?"
+					end
+
+					if state.amsgtype[state.t] == 1023 then
+						state.xs[0] = "I doubt we'll meet again."
+					end
+
+					if state.amsgtype[state.t] == 1024 then
+						state.xs[0] = "Know your place..."
+					end
+
+					if state.amsgtype[state.t] == 1025 then
+						state.xs[0] = "I... won't lose!!"
+					end
+
+					if state.amsgtype[state.t] == 1026 then
+						state.xs[0] = "You can't read my moves."
+					end
+
+					if state.amsgtype[state.t] == 1027 then
+						state.xs[0] = "Die now! I'll crush every bone!!"
+					end
+
+					if state.amsgtype[state.t] == 1028 then
+						state.xs[0] = "Mission complete!!"
+					end
+
+					if state.amsgtype[state.t] == 1031 then
+						state.xs[0] = "Yahoo!!"
+					end
+
+					if state.amsgtype[state.t] == 1032 then
+						state.xs[0] = "Huh? Did I just win?"
+					end
+
+					if state.amsgtype[state.t] == 1033 then
+						state.xs[0] = "This is where you die!"
+					end
+
+					if state.amsgtype[state.t] == 1034 then
+						state.xs[0] = "Know your place..."
+					end
+
+					if state.amsgtype[state.t] == 1035 then
+						state.xs[0] = "Let your guard down and you're dead."
+					end
+
+					if state.amsgtype[state.t] == 1036 then
+						state.xs[0] = "What a fool."
+					end
+
+					if state.amsgtype[state.t] == 1037 then
+						state.xs[0] = "You scum!!"
+					end
+
+					if state.amsgtype[state.t] == 1038 then
+						state.xs[0] = "Reckless..."
+					end
+
+					if state.amsgtype[state.t] == 15 then
+						state.xs[0] = "Iron defense! I'm invincible!!"
+					end
+
+					if state.amsgtype[state.t] == 16 then
+						state.xs[0] = "Thought you could win unarmed?"
+					end
+
+					if state.amsgtype[state.t] == 17 then
+						state.xs[0] = "Parry!!"
+					end
+
+					if state.amsgtype[state.t] == 18 then
+						state.xs[0] = "You brought this on yourself."
+					end
+
+					if state.amsgtype[state.t] == 20 then
+						state.xs[0] = "Zzz"
+					end
+
+					if state.amsgtype[state.t] == 21 then
+						state.xs[0] = "B-bear!"
+					end
+
+					if state.amsgtype[state.t] == 24 then
+						state.xs[0] = "?"
+					end
+
+					if state.amsgtype[state.t] == 25 then
+						state.xs[0] = "I shouldn't have eaten that!!"
+					end
+
+					if state.amsgtype[state.t] == 30 then
+						state.xs[0] = "Delicious!!"
+					end
+
+					if state.amsgtype[state.t] == 31 then
+						state.xs[0] = "You underestimated the block, huh?"
+					end
+
+					if state.amsgtype[state.t] == 32 then
+						state.xs[0] = "Shing!"
+					end
+
+					if state.amsgtype[state.t] == 50 then
+						state.xs[0] = "Wave cannon!!"
+					end
+
+					if state.amsgtype[state.t] == 85 then
+						state.xs[0] = "Did you think I betrayed you?"
+					end
+
+					if state.amsgtype[state.t] == 86 then
+						state.xs[0] = "Pole attaack!!"
+					end
+
+					if state.amsgtype[state.t] == 31 then
+						local xx = state.xx
+						xx[5] = idiv(state.aa[state.t] + state.anobia[state.t] + 300 - state.fx, 100) -- inferred equivalent call
+						local xx2 = state.xx
+						xx2[6] = idiv(state.ab[state.t] - state.fy - 800, 100) -- inferred equivalent call
+					else
+						local xx = state.xx
+						xx[5] = idiv(state.aa[state.t] + state.anobia[state.t] + 300 - state.fx, 100) -- inferred equivalent call
+						local xx2 = state.xx
+						xx2[6] = idiv(state.ab[state.t] - state.fy, 100) -- inferred equivalent call
+					end
+
+					state.ChangeFontType(1)
+					state.setc1()
+					state.str(state.xs[0], state.xx[5], state.xx[6])
+					state.ChangeFontType(0)
+				end
+
+				state.t += 1
+			end
+
+			if state.tmsgtm > 0 then
+				state.ttmsg()
+
+				if state.tmsgtype == 1 then
+					state.xx[0] = 1200
+					state.tmsgy += state.xx[0]
+
+					if state.tmsgtm == 1 then
+						state.tmsgtm = 80000000
+						state.tmsgtype = 2
+					end
+				elseif state.tmsgtype == 2 then
+					state.WaitKey()
+					state.tmsgy = 0
+					state.tmsgtype = 3
+					state.tmsgtm = 16
+				elseif state.tmsgtype == 3 then
+					state.xx[0] = 1200
+					state.tmsgy += state.xx[0]
+
+					if state.tmsgtm == 1 then
+						state.tmsgtm = 0
+						state.tmsgtype = 0
+						state.tmsgy = 0
+					end
+				end
+
+				state.tmsgtm -= 1
+			end
+
+			if state.mainmsgtype >= 1 then
+				state.setfont2(20, 4)
+
+				if state.mainmsgtype == 1 then
+					state.DrawFormatString(126, 100, state.GetColor(255, 255, 255), "WELCOME TO OWATA ZONE")
+				end
+
+				if state.mainmsgtype == 1 then
+					state.t2 = 0
+
+					while state.t2 <= 2 do
+						state.DrawFormatString(88 + state.t2 * 143, 210, state.GetColor(255, 255, 255), "1")
+						state.t2 += 1
+					end
+				end
+
+				state.setfont2(20, 5)
+			end
+
+			if state.blacktm > 0 and state.tmsgtype == 0 then
+				state.blacktm -= 1
+				state.FillScreen()
+
+				if state.blacktm == 0 and state.blackx == 1 then
+					state.zxon = 0
+				end
+			end
+		end
+
+		if state.mainZ == 2 then
+			state.setcolor(255, 255, 255)
+			state.DrawCenteredString(idiv(state.xx[12], 100), "Creators and Playtesters", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[13], 100), "Stage 1 Playtest", state.color, 20) -- inferred equivalent call
+
+			state.DrawCenteredString(idiv(state.xx[15], 100), "Stage 2 Playtest", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[16], 100), "Friend: willowlet", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[17], 100), "Stage 3 Playtest", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[18], 100), "Friend: willowlet", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[19], 100), "Stage 4 Playtest", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[20], 100), "Friend 2: ann", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[21], 100), "Special Thanks", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[22], 100), "T-senpai", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[23], 100), "S-senpai", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[24], 100), "Video Technical Support", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[25], 100), "K-senpai", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[26], 100), "Video Capture, Editing and Encoding", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[27], 100), "willowlet ", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[28], 100), "Code, Art, Gags and Video Editing", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[29], 100), "Chiku", state.color, 20) -- inferred equivalent call
+			state.DrawCenteredString(idiv(state.xx[30], 100), "Thanks for playing!", state.color, 20) -- inferred equivalent call
+		end
+
+		if state.mainZ == 10 then
+			state.setc0()
+			state.FillScreen()
+			state.SetFontSize(16)
+			state.drawCat(state.grap[0][0], 190 + (state.viewRight - 480) / 2, 190)
+			state.DrawFormatString(
+				230 + (state.viewRight - 480) / 2,
+				200,
+				state.GetColor(255, 255, 255),
+				" × %d",
+				state.nokori
+			)
+		end
+
+		if state.mainZ == 100 then
+			state.DrawTitleBackdrop()
+			state.setcolor(0, 0, 0)
+			state.DrawCenteredString(215, state.GetSelectedStageName(), state.color, 20)
+			state.DrawCenteredString(250, state.GetStartPrompt(), state.color, 16)
+			local v3, v4
+
+			if state.GetCustomPrompts then
+				v3, v4 = state.GetCustomPrompts()
+			end
+
+			local v5
+
+			if v3 or v4 then
+				local v6
+
+				if v3 and v4 then
+					v6 = v3 .. "     " .. v4
+				else
+					v6 = v3 or v4
+				end
+
+				state.DrawCenteredString(272, v6, state.color, 16)
+				v5 = 294
+			else
+				v5 = 272
+			end
+
+			local v6 = state.GetSettingsPrompt and state.GetSettingsPrompt()
+			local v7 = state.GetSkinsPrompt and state.GetSkinsPrompt()
+			local v8
+
+			if v7 and v6 then
+				v8 = v7 .. "     " .. v6
+			else
+				v8 = v7 or v6
+			end
+
+			if v8 then
+				state.DrawCenteredString(v5, v8, state.color, 16)
+			end
+
+			if state.DrawSettingsGear then
+				state.DrawSettingsGear(v6 ~= nil)
+			end
+
+			if state.DrawTouchPlay then
+				state.DrawTouchPlay()
+			end
+		end
+
+		state.ScreenFlip()
+	end
+
+	function state.ttmsg()
+		state.xx[1] = 60
+		state.xx[2] = 40
+
+		if state.tmsgtype == 1 or state.tmsgtype == 2 then
+			state.setc0()
+			state.fillrect(state.xx[1], state.xx[2], 360, idiv(state.tmsgy, 100)) -- inferred equivalent call
+			state.setc1()
+			state.drawrect(state.xx[1], state.xx[2], 360, idiv(state.tmsgy, 100)) -- inferred equivalent call
+		end
+
+		if state.tmsgtype == 2 then
+			state.setfont2(20, 5)
+
+			if state.tmsg == 0 then
+				state.setc1()
+				state.setfont2(20, 5)
+				state.txmsg("Test: hoge", 0)
+			end
+
+			if state.tmsg == 1 then
+				state.setc1()
+				state.txmsg("", 0)
+				state.txmsg("Compared to Stage 1,", 0)
+				state.txmsg("there's more weird stuff here.", 1)
+				state.txmsg("Watch your step!", 2)
+				state.txmsg("You might need some items, too...", 4)
+				state.txmsg("                         - Chiku", 6)
+			end
+
+			if state.tmsg == 2 then
+				state.txmsg("You need a ?", 3)
+				state.txmsg("                         m9(^D^)", 6)
+			end
+
+			if state.tmsg == 3 then
+				state.txmsg("It's not like coins do anything.", 3)
+				state.txmsg("(waves)", 6)
+			end
+
+			if state.tmsg == 4 then
+				state.txmsg("There are hidden blocks ahead.", 2)
+				state.txmsg("Be careful!!", 4)
+			end
+
+			if state.tmsg == 5 then
+				state.txmsg("", 0)
+				state.txmsg("I made this one easier,", 1)
+				state.txmsg("so take it easy and enjoy!", 3)
+				state.txmsg("                         - Chiku", 6)
+			end
+
+			if state.tmsg == 6 then
+				state.txmsg("", 0)
+				state.txmsg("If you go near that enemy,", 1)
+				state.txmsg("it'll jump along with you.", 2)
+				state.txmsg("Cute, isn't it?", 3)
+			end
+
+			if state.tmsg == 7 then
+				state.txmsg("", 0)
+				state.txmsg("Did you bring that enemy along?", 1)
+				state.txmsg("If you didn't,", 2)
+				state.txmsg("take a dive into that pit!", 3)
+			end
+
+			if state.tmsg == 8 then
+				state.txmsg("You shouldn't be so quick", 1)
+				state.txmsg("to rely on hints.", 2)
+				state.txmsg("Now hurry up and move on!!", 3)
+			end
+
+			if state.tmsg == 9 then
+				state.txmsg("This really is the final stage.", 1)
+				state.txmsg("Beat it to see the ending!!", 2)
+				state.txmsg("You can go back through that pipe.", 3)
+			end
+
+			if state.tmsg == 10 then
+				state.txmsg("The floor is icy. It really slides!", 1)
+				state.txmsg(" ", 2)
+				state.txmsg(" ", 3)
+			end
+
+			if state.tmsg >= 20 and state.tmsg < 100 and state.customHints and state.customHints[state.tmsg - 19] then
+				state.setc1()
+
+				for i, v2 in ipairs(state.customHints[state.tmsg - 19]) do
+					state.txmsg(v2, i - 1)
+				end
+			end
+
+			if state.tmsg == 100 then
+				state.txmsg("Huh? Who, me?", 0)
+				state.txmsg("Oh, I'm just a hint block", 2)
+				state.txmsg("passing through.", 3)
+				state.txmsg("Nothing suspicious about me at all.", 5)
+				state.txmsg("(...Tch.)", 6)
+			end
+
+			state.setfont2(16, 4)
+		end
+
+		if state.tmsgtype == 3 then
+			local xx = state.xx
+			xx[5] = 183 - idiv(state.tmsgy, 100) -- inferred equivalent call
+
+			if state.xx[5] > 0 then
+				state.setc0()
+				state.fillrect(state.xx[1], state.xx[2] + idiv(state.tmsgy, 100), 360, state.xx[5]) -- inferred equivalent call
+				state.setc1()
+				state.drawrect(state.xx[1], state.xx[2] + idiv(state.tmsgy, 100), 360, state.xx[5]) -- inferred equivalent call
+			end
+		end
+	end
+
+	function state.str(p, p2, p3)
+		state.DrawString(p2, p3, p, state.color)
+		state.xx[2] = 4
+	end
+
+	function state.txmsg(p, p2)
+		state.str(p, 66, 46 + p2 * 24)
+	end
+
+	function state.setfont1(_) end
+
+	function state.setfont2(p, _)
+		state.SetFontSize(p)
+	end
+end
+=== END game.ReplicatedStorage.SyobonAction.Drawing ===

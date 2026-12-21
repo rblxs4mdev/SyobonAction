@@ -1,0 +1,478 @@
+=== DecompiledScripts chunk 6 ===
+=== contains 1 script(s) ===
+=== scripts: game.ReplicatedStorage.SyobonAction.GameData ===
+=== total bytes in this chunk: 17700 ===
+
+
+=== BEGIN game.ReplicatedStorage.SyobonAction.GameData ===
+-- game.ReplicatedStorage.SyobonAction.GameData
+-- class: ModuleScript
+-- method: local
+-- decompiled: 2026-12-21 23:46:08 UTC
+-- ------------------------------------------------------------
+-- Rosemary: Decompiled in 0.0s
+
+local function nonzero(p): boolean -- 2 equivalent calls inferred from this helper
+	return p ~= 0 and p ~= nil
+end
+
+local function trunc(p) -- 1 equivalent call inferred from this helper
+	if p < 0 then
+		return (math.ceil(p))
+	end
+
+	return (math.floor(p))
+end
+
+local function idiv(p, p2) -- 1 equivalent call inferred from this helper
+	return trunc(p / p2) -- inferred equivalent call
+end
+
+local function cmod(p, p2)
+	return p - idiv(p, p2) * p2 -- inferred equivalent call
+end
+
+local v = {
+	__index = function(): number
+		return 0
+	end
+}
+
+local function zeroArray(p) -- 89 equivalent calls inferred from this helper
+	return (setmetatable(p, v))
+end
+
+local function zeroRows(p, options)
+	local result = options or {}
+
+	for i = 0, p - 1 do
+		result[i] = result[i] or zeroArray({}) -- inferred equivalent call
+	end
+
+	return result
+end
+
+return function(state)
+	state.joystick = 0
+	state.mainZ = 100
+	state.maintm = 0
+	state.stagecolor = 1
+	state.sta = 1
+	state.stb = 4
+	state.stc = 0
+	state.fast = 1
+	state.trap = 1
+	state.tyuukan = 0
+	state.ending = 0
+	state.stagerr = 0
+	state.stagepoint = 0
+	state.over = 0
+	state.stageonoff = 0
+	state.maint = 0
+	state.color = 0
+	state.gfxcolor = 0
+	state.grap = zeroRows(161)
+	state.mgrap = zeroArray({}) -- inferred equivalent call
+	state.mirror = 0
+	state.otom = zeroArray({}) -- inferred equivalent call
+	state.oto = zeroArray({}) -- inferred equivalent call
+	state.t = 0
+	state.tt = 0
+	state.t1 = 0
+	state.t2 = 0
+	state.t3 = 0
+	state.t4 = 0
+	state.zxon = 0
+	state.zzxon = 0
+	state.key = 0
+	state.keytm = 0
+	state.pai = 3.1415926535
+	state.sx = 0
+	state.sco = 0
+	state.sa = zeroArray({}) -- inferred equivalent call
+	state.sb = zeroArray({}) -- inferred equivalent call
+	state.sc = zeroArray({}) -- inferred equivalent call
+	state.sd = zeroArray({}) -- inferred equivalent call
+	state.stype = zeroArray({}) -- inferred equivalent call
+	state.sxtype = zeroArray({}) -- inferred equivalent call
+	state.sr = zeroArray({}) -- inferred equivalent call
+	state.sgtype = zeroArray({}) -- inferred equivalent call
+	state.mainmsgtype = 0
+	state.ma = 0
+	state.mb = 0
+	state.mnobia = 0
+	state.mnobib = 0
+	state.mhp = 0
+	state.mc = 0
+	state.md = 0
+	state.macttype = 0
+	state.atkon = 0
+	state.atktm = 0
+	state.mactsok = 0
+	state.msstar = 0
+	state.nokori = 3
+	state.mactp = 0
+	state.mact = 0
+	state.mtype = 0
+	state.mxtype = 0
+	state.mtm = 0
+	state.mzz = 0
+	state.mzimen = 0
+	state.mrzimen = 0
+	state.mkasok = 0
+	state.mmuki = 0
+	state.mmukitm = 0
+	state.mjumptm = 0
+	state.mkeytm = 0
+	state.mcleartm = 0
+	state.mmutekitm = 0
+	state.mmutekion = 0
+	state.mztm = 0
+	state.mztype = 0
+	state.actaon = zeroArray({}) -- inferred equivalent call
+	state.mmsgtm = 0
+	state.mmsgtype = 0
+	state.mascrollmax = 21000
+	state.tco = 0
+	state.ta = zeroArray({}) -- inferred equivalent call
+	state.tb = zeroArray({}) -- inferred equivalent call
+	state.tc = zeroArray({}) -- inferred equivalent call
+	state.td = zeroArray({}) -- inferred equivalent call
+	state.thp = zeroArray({}) -- inferred equivalent call
+	state.ttype = zeroArray({}) -- inferred equivalent call
+	state.titem = zeroArray({}) -- inferred equivalent call
+	state.txtype = zeroArray({}) -- inferred equivalent call
+	state.tmsgtm = 0
+	state.tmsgtype = 0
+	state.tmsgx = 0
+	state.tmsgy = 0
+	state.tmsgnobix = 0
+	state.tmsgnobiy = 0
+	state.tmsg = 0
+	state.eco = 0
+	state.ea = zeroArray({}) -- inferred equivalent call
+	state.eb = zeroArray({}) -- inferred equivalent call
+	state.enobia = zeroArray({}) -- inferred equivalent call
+	state.enobib = zeroArray({}) -- inferred equivalent call
+	state.ec = zeroArray({}) -- inferred equivalent call
+	state.ed = zeroArray({}) -- inferred equivalent call
+	state.ee = zeroArray({}) -- inferred equivalent call
+	state.ef = zeroArray({}) -- inferred equivalent call
+	state.etm = zeroArray({}) -- inferred equivalent call
+	state.egtype = zeroArray({}) -- inferred equivalent call
+	state.aco = 0
+	state.aa = zeroArray({}) -- inferred equivalent call
+	state.ab = zeroArray({}) -- inferred equivalent call
+	state.anobia = zeroArray({}) -- inferred equivalent call
+	state.anobib = zeroArray({}) -- inferred equivalent call
+	state.ac = zeroArray({}) -- inferred equivalent call
+	state.ad = zeroArray({}) -- inferred equivalent call
+	state.ae = zeroArray({}) -- inferred equivalent call
+	state.af = zeroArray({}) -- inferred equivalent call
+	state.abrocktm = zeroArray({}) -- inferred equivalent call
+	state.aacta = zeroArray({}) -- inferred equivalent call
+	state.aactb = zeroArray({}) -- inferred equivalent call
+	state.azimentype = zeroArray({}) -- inferred equivalent call
+	state.axzimen = zeroArray({}) -- inferred equivalent call
+	state.atype = zeroArray({}) -- inferred equivalent call
+	state.axtype = zeroArray({}) -- inferred equivalent call
+	state.amuki = zeroArray({}) -- inferred equivalent call
+	state.ahp = zeroArray({}) -- inferred equivalent call
+	state.anotm = zeroArray({}) -- inferred equivalent call
+	state.anx = zeroArray({}) -- inferred equivalent call
+	state.any = zeroArray({}) -- inferred equivalent call
+	state.atm = zeroArray({}) -- inferred equivalent call
+	state.a2tm = zeroArray({}) -- inferred equivalent call
+	state.amsgtm = zeroArray({}) -- inferred equivalent call
+	state.amsgtype = zeroArray({}) -- inferred equivalent call
+	state.bco = 0
+	state.ba = zeroArray({}) -- inferred equivalent call
+	state.bb = zeroArray({}) -- inferred equivalent call
+	state.btm = zeroArray({}) -- inferred equivalent call
+	state.btype = zeroArray({}) -- inferred equivalent call
+	state.bxtype = zeroArray({}) -- inferred equivalent call
+	state.bz = zeroArray({}) -- inferred equivalent call
+	state.nxxmax = 0
+	state.nco = 0
+	state.na = zeroArray({}) -- inferred equivalent call
+	state.nb = zeroArray({}) -- inferred equivalent call
+	state.nc = zeroArray({}) -- inferred equivalent call
+	state.nd = zeroArray({}) -- inferred equivalent call
+	state.ntype = zeroArray({}) -- inferred equivalent call
+	state.ne = zeroArray({}) -- inferred equivalent call
+	state.nf = zeroArray({}) -- inferred equivalent call
+	state.ng = zeroArray({}) -- inferred equivalent call
+	state.nx = zeroArray({}) -- inferred equivalent call
+	state.srco = 0
+	state.sra = zeroArray({}) -- inferred equivalent call
+	state.srb = zeroArray({}) -- inferred equivalent call
+	state.src = zeroArray({}) -- inferred equivalent call
+	state.srd = zeroArray({}) -- inferred equivalent call
+	state.sre = zeroArray({}) -- inferred equivalent call
+	state.srf = zeroArray({}) -- inferred equivalent call
+	state.srtype = zeroArray({}) -- inferred equivalent call
+	state.srgtype = zeroArray({}) -- inferred equivalent call
+	state.sracttype = zeroArray({}) -- inferred equivalent call
+	state.srsp = zeroArray({}) -- inferred equivalent call
+	state.srmuki = zeroArray({}) -- inferred equivalent call
+	state.sron = zeroArray({}) -- inferred equivalent call
+	state.sree = zeroArray({}) -- inferred equivalent call
+	state.srsok = zeroArray({}) -- inferred equivalent call
+	state.srmovep = zeroArray({}) -- inferred equivalent call
+	state.srmove = zeroArray({}) -- inferred equivalent call
+	state.fx = 0
+	state.fy = 0
+	state.fzx = 0
+	state.fzy = 0
+	state.scrollx = 0
+	state.scrolly = 0
+	state.fmaZ = 0
+	state.fmb = 0
+	state.kscroll = 0
+	state.fxmax = 48000
+	state.fymax = 42000
+	state.stagedate = zeroRows(17)
+	state.blacktm = 0
+	state.blackx = 0
+	state.xx = zeroArray({}) -- inferred equivalent call
+	state.xd = zeroArray({}) -- inferred equivalent call
+	state.xs = zeroArray({}) -- inferred equivalent call
+	state.stimeZ = 0
+	state.x1 = 0
+
+	function state.loadg()
+		state.t = 0
+
+		while state.t < 51 do
+			state.mgrap[state.t] = 0
+			state.t += 1
+		end
+
+		local count = 0
+
+		while count < 161 do
+			local count2 = 0
+
+			while count2 < 8 do
+				state.grap[count][count2] = 0
+				count2 += 1
+			end
+
+			count += 1
+		end
+
+		state.mgrap[0] = state.LoadGraph("res/player.PNG")
+		state.mgrap[1] = state.LoadGraph("res/brock.PNG")
+		state.mgrap[2] = state.LoadGraph("res/item.PNG")
+		state.mgrap[3] = state.LoadGraph("res/teki.PNG")
+		state.mgrap[4] = state.LoadGraph("res/haikei.PNG")
+		state.mgrap[5] = state.LoadGraph("res/brock2.PNG")
+		state.mgrap[6] = state.LoadGraph("res/omake.PNG")
+		state.mgrap[7] = state.LoadGraph("res/omake2.PNG")
+		state.mgrap[30] = state.LoadGraph("res/syobon3.PNG")
+		state.grap[40][0] = state.DerivationGraph(0, 0, 30, 36, state.mgrap[0])
+		state.grap[0][0] = state.DerivationGraph(124, 0, 30, 36, state.mgrap[0])
+		state.grap[1][0] = state.DerivationGraph(31, 0, 30, 36, state.mgrap[0])
+		state.grap[2][0] = state.DerivationGraph(62, 0, 30, 36, state.mgrap[0])
+		state.grap[3][0] = state.DerivationGraph(93, 0, 30, 36, state.mgrap[0])
+		state.grap[41][0] = state.DerivationGraph(50, 0, 51, 73, state.mgrap[6])
+		state.x1 = 1
+
+		state.t = 0
+
+		while state.t <= 6 do
+			state.grap[state.t][state.x1] = state.DerivationGraph(33 * state.t, 0, 30, 30, state.mgrap[state.x1])
+			state.grap[state.t + 30][state.x1] = state.DerivationGraph(33 * state.t, 33, 30, 30, state.mgrap[state.x1])
+			state.grap[state.t + 60][state.x1] = state.DerivationGraph(33 * state.t, 66, 30, 30, state.mgrap[state.x1])
+			state.grap[state.t + 90][state.x1] = state.DerivationGraph(33 * state.t, 99, 30, 30, state.mgrap[state.x1])
+			state.t += 1
+		end
+
+		state.grap[8][state.x1] = state.DerivationGraph(231, 0, 30, 30, state.mgrap[state.x1])
+		state.grap[16][state.x1] = state.DerivationGraph(198, 0, 24, 27, state.mgrap[2])
+		state.grap[10][state.x1] = state.DerivationGraph(297, 0, 30, 30, state.mgrap[state.x1])
+		state.grap[40][state.x1] = state.DerivationGraph(297, 33, 30, 30, state.mgrap[state.x1])
+		state.grap[70][state.x1] = state.DerivationGraph(297, 66, 30, 30, state.mgrap[state.x1])
+		state.grap[100][state.x1] = state.DerivationGraph(297, 99, 30, 30, state.mgrap[state.x1])
+
+		local graph = state.LoadGraph("custom/brock_more.png")
+
+		for i = 0, 6 do
+			state.grap[i + 90][1] = state.DerivationGraph(i * 33, 0, 30, 30, graph)
+		end
+
+		state.grap[10][1] = state.DerivationGraph(231, 0, 30, 30, graph)
+		state.grap[40][1] = state.DerivationGraph(264, 0, 30, 30, graph)
+		state.grap[70][1] = state.DerivationGraph(297, 0, 30, 30, graph)
+		state.grap[100][1] = state.DerivationGraph(330, 0, 30, 30, graph)
+		state.grap[63][1] = state.DerivationGraph(363, 0, 30, 30, graph)
+
+		for _, v2 in ipairs({ 38, 68, 98 }) do
+			state.grap[v2][1] = state.grap[8][1]
+		end
+
+		state.x1 = 5
+
+		state.t = 0
+
+		while state.t <= 6 do
+			state.grap[state.t][state.x1] = state.DerivationGraph(33 * state.t, 0, 30, 30, state.mgrap[state.x1])
+			state.t += 1
+		end
+
+		state.grap[10][5] = state.DerivationGraph(33, 33, 30, 30, state.mgrap[state.x1])
+		state.grap[11][5] = state.DerivationGraph(66, 33, 30, 30, state.mgrap[state.x1])
+		state.grap[12][5] = state.DerivationGraph(0, 66, 30, 30, state.mgrap[state.x1])
+		state.grap[13][5] = state.DerivationGraph(33, 66, 30, 30, state.mgrap[state.x1])
+		state.grap[14][5] = state.DerivationGraph(66, 66, 30, 30, state.mgrap[state.x1])
+		state.x1 = 2
+
+		state.t = 0
+
+		while state.t <= 5 do
+			state.grap[state.t][state.x1] = state.DerivationGraph(33 * state.t, 0, 30, 30, state.mgrap[state.x1])
+			state.t += 1
+		end
+
+		state.x1 = 3
+		state.grap[0][state.x1] = state.DerivationGraph(0, 0, 30, 30, state.mgrap[state.x1])
+		state.grap[1][state.x1] = state.DerivationGraph(33, 0, 30, 43, state.mgrap[state.x1])
+		state.grap[2][state.x1] = state.DerivationGraph(66, 0, 30, 30, state.mgrap[state.x1])
+		state.grap[3][state.x1] = state.DerivationGraph(99, 0, 30, 44, state.mgrap[state.x1])
+		state.grap[4][state.x1] = state.DerivationGraph(132, 0, 33, 35, state.mgrap[state.x1])
+		state.grap[5][state.x1] = state.DerivationGraph(0, 0, 37, 55, state.mgrap[7])
+		state.grap[6][state.x1] = state.DerivationGraph(76, 0, 36, 50, state.mgrap[7])
+		state.grap[150][state.x1] = state.DerivationGraph(150, 0, 36, 50, state.mgrap[7])
+		state.grap[7][state.x1] = state.DerivationGraph(199, 0, 32, 32, state.mgrap[state.x1])
+		state.grap[8][state.x1] = state.DerivationGraph(187, 0, 37, 47, state.mgrap[7])
+		state.grap[151][state.x1] = state.DerivationGraph(225, 0, 37, 47, state.mgrap[7])
+		state.grap[9][state.x1] = state.DerivationGraph(232, 0, 26, 30, state.mgrap[state.x1])
+		state.grap[10][state.x1] = state.DerivationGraph(214, 0, 46, 16, state.mgrap[6])
+		state.grap[30][state.x1] = state.DerivationGraph(0, 56, 30, 36, state.mgrap[7])
+		state.grap[155][state.x1] = state.DerivationGraph(93, 56, 30, 36, state.mgrap[7])
+		state.grap[31][state.x1] = state.DerivationGraph(50, 74, 49, 79, state.mgrap[6])
+		state.grap[80][state.x1] = state.DerivationGraph(151, 31, 70, 40, state.mgrap[4])
+		state.grap[81][state.x1] = state.DerivationGraph(151, 72, 70, 40, state.mgrap[4])
+		state.grap[130][state.x1] = state.DerivationGraph(222, 72, 70, 40, state.mgrap[4])
+		state.grap[82][state.x1] = state.DerivationGraph(33, 0, 30, 30, state.mgrap[5])
+		state.grap[83][state.x1] = state.DerivationGraph(0, 0, 49, 48, state.mgrap[6])
+		state.grap[84][state.x1] = state.DerivationGraph(166, 0, 30, 30, state.mgrap[state.x1])
+		state.grap[86][state.x1] = state.DerivationGraph(102, 66, 49, 59, state.mgrap[6])
+		state.grap[152][state.x1] = state.DerivationGraph(152, 66, 49, 59, state.mgrap[6])
+		state.grap[90][state.x1] = state.DerivationGraph(102, 0, 64, 63, state.mgrap[6])
+		state.grap[100][state.x1] = state.DerivationGraph(33, 0, 30, 30, state.mgrap[2])
+		state.grap[101][state.x1] = state.DerivationGraph(231, 0, 30, 30, state.mgrap[2])
+		state.grap[102][state.x1] = state.DerivationGraph(99, 0, 30, 30, state.mgrap[2])
+		state.grap[105][state.x1] = state.DerivationGraph(165, 0, 30, 30, state.mgrap[2])
+		state.grap[110][state.x1] = state.DerivationGraph(132, 0, 30, 30, state.mgrap[2])
+		state.x1 = 4
+		state.grap[0][state.x1] = state.DerivationGraph(0, 0, 150, 90, state.mgrap[state.x1])
+		state.grap[1][state.x1] = state.DerivationGraph(151, 0, 65, 29, state.mgrap[state.x1])
+		state.grap[2][state.x1] = state.DerivationGraph(151, 31, 70, 40, state.mgrap[state.x1])
+		state.grap[3][state.x1] = state.DerivationGraph(0, 91, 100, 90, state.mgrap[state.x1])
+		state.grap[4][state.x1] = state.DerivationGraph(151, 113, 51, 29, state.mgrap[state.x1])
+		state.grap[5][state.x1] = state.DerivationGraph(222, 0, 28, 60, state.mgrap[state.x1])
+		state.grap[6][state.x1] = state.DerivationGraph(151, 143, 90, 40, state.mgrap[state.x1])
+		state.grap[30][state.x1] = state.DerivationGraph(293, 0, 149, 90, state.mgrap[state.x1])
+		state.grap[31][state.x1] = state.DerivationGraph(293, 92, 64, 29, state.mgrap[state.x1])
+
+		if state.RecolorGraph then
+			state.grap[31][state.x1] = state.RecolorGraph(state.grap[1][state.x1], function(p, p2, p3)
+				if p + 40 < p2 and p3 + 40 < p2 then
+					if p2 >= 200 then
+						return 255, 255, 255
+					end
+
+					return 205, 210, 215
+				end
+
+				return p, p2, p3
+			end)
+		end
+
+		state.grap[20][state.x1] = state.DerivationGraph(40, 182, 40, 60, state.mgrap[state.x1])
+		state.x1 = 5
+		state.grap[0][state.x1] = state.DerivationGraph(167, 0, 45, 45, state.mgrap[6])
+		state.x1 = 3
+
+		state.t = 0
+
+		while state.t <= 140 do
+			if nonzero(state.grap[state.t][state.x1]) then -- inferred equivalent call
+				state.anx[state.t] = state.grap[state.t][state.x1].w
+				state.any[state.t] = state.grap[state.t][state.x1].h
+				local anx = state.anx
+				local t = state.t
+				anx[t] *= 100
+				local any = state.any
+				local t2 = state.t
+				any[t2] *= 100
+			else
+				state.anx[state.t] = 0
+				state.any[state.t] = 0
+			end
+
+			state.t += 1
+		end
+
+		state.anx[79] = 12000
+		state.any[79] = 1500
+		state.anx[85] = 2500
+		state.any[85] = 30000
+		state.x1 = 4
+
+		state.t = 0
+
+		while state.t < 40 do
+			if nonzero(state.grap[state.t][state.x1]) then -- inferred equivalent call
+				state.ne[state.t] = state.grap[state.t][state.x1].w
+				state.nf[state.t] = state.grap[state.t][state.x1].h
+			else
+				state.ne[state.t] = 0
+				state.nf[state.t] = 0
+			end
+
+			state.t += 1
+		end
+
+		state.otom[1] = state.LoadMusicMem("BGM/field.ogg")
+		state.otom[2] = state.LoadMusicMem("BGM/dungeon.ogg")
+		state.otom[3] = state.LoadMusicMem("BGM/star4.ogg")
+		state.otom[4] = state.LoadMusicMem("BGM/castle.ogg")
+		state.otom[5] = state.LoadMusicMem("BGM/puyo.ogg")
+		state.oto[1] = state.LoadSoundMem("SE/jump.ogg")
+		state.oto[3] = state.LoadSoundMem("SE/brockbreak.ogg")
+		state.oto[4] = state.LoadSoundMem("SE/coin.ogg")
+		state.oto[5] = state.LoadSoundMem("SE/humi.ogg")
+		state.oto[6] = state.LoadSoundMem("SE/koura.ogg")
+		state.oto[7] = state.LoadSoundMem("SE/dokan.ogg")
+		state.oto[8] = state.LoadSoundMem("SE/brockkinoko.ogg")
+		state.oto[9] = state.LoadSoundMem("SE/powerup.ogg")
+		state.oto[10] = state.LoadSoundMem("SE/kirra.ogg")
+		state.oto[11] = state.LoadSoundMem("SE/goal.ogg")
+		state.oto[12] = state.LoadSoundMem("SE/death.ogg")
+		state.oto[13] = state.LoadSoundMem("SE/Pswitch.ogg")
+		state.oto[14] = state.LoadSoundMem("SE/jumpBlock.ogg")
+		state.oto[15] = state.LoadSoundMem("SE/hintBlock.ogg")
+		state.oto[16] = state.LoadSoundMem("SE/4-clear.ogg")
+		state.oto[17] = state.LoadSoundMem("SE/allclear.ogg")
+		state.oto[18] = state.LoadSoundMem("SE/tekifire.ogg")
+	end
+
+	function state.bgmchange(p)
+		state.Mix_HaltMusic()
+		state.otom[0] = p
+		state.Mix_PlayMusic(state.otom[0], -1)
+
+		if p == state.otom[2] then
+			state.Mix_VolumeMusic(51)
+		else
+			state.Mix_VolumeMusic(64)
+		end
+	end
+
+	function state.ot(p)
+		state.PlaySoundMem(p, 0)
+	end
+end
+=== END game.ReplicatedStorage.SyobonAction.GameData ===
